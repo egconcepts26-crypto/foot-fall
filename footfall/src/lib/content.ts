@@ -1,11 +1,11 @@
 export const navLinks = [
   { href: "/", label: "Home" },
-  { href: "/about", label: "About" },
-  { href: "/experiences", label: "Experiences" },
-  { href: "/technology", label: "Technology" },
-  { href: "/case-studies", label: "Case Studies" },
-  { href: "/news", label: "News" },
-  { href: "/contact", label: "Contact" },
+  { href: "/about", label: "Who We Are" },
+  { href: "/technology", label: "What We Do" },
+  { href: "/experiences", label: "Our Attractions" },
+  { href: "/case-studies", label: "Our Projects" },
+  { href: "/news", label: "Upcoming Experiences" },
+  { href: "/contact", label: "Contact Us" },
 ] as const;
 
 /** Official FOOTFALL company contact details (Footer). */
@@ -21,34 +21,29 @@ export const companyContact = {
 
 export const services = [
   {
-    line1: "Experiential",
-    line2: "Activations",
-    icon: "lightbulb",
-  },
-  {
-    line1: "Digital",
-    line2: "Experiences",
-    icon: "phone",
-  },
-  {
-    line1: "Event",
-    line2: "Technology",
-    icon: "gear",
-  },
-  {
-    line1: "Crowd",
-    line2: "Management",
+    line1: "Large",
+    line2: "Audiences",
     icon: "crowd",
   },
   {
-    line1: "Event",
-    line2: "Environments",
-    icon: "chair",
+    line1: "Iconic",
+    line2: "Attractions",
+    icon: "star",
   },
   {
-    line1: "Consultation",
-    line2: "& Concept Development",
-    icon: "consult",
+    line1: "Experiential",
+    line2: "Activations",
+    icon: "layers",
+  },
+  {
+    line1: "Festivals",
+    line2: "& Events",
+    icon: "calendar",
+  },
+  {
+    line1: "Destination",
+    line2: "Experiences",
+    icon: "pin",
   },
 ] as const;
 

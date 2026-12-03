@@ -5,7 +5,7 @@ export function ProcessSection() {
     <section className="relative overflow-hidden pb-6 pt-1 sm:pb-8 sm:pt-2 lg:pb-8">
       <div className="relative mb-7 sm:mb-9" aria-hidden>
         <div className="mx-auto h-px max-w-[1440px] bg-gradient-to-r from-transparent via-ff-gold/65 to-transparent" />
-        <div className="pointer-events-none absolute inset-x-0 top-1/2 mx-auto h-12 max-w-3xl -translate-y-1/2 bg-[radial-gradient(ellipse_at_center,rgba(31,138,85,0.4),transparent_70%)] blur-md" />
+        <div className="pointer-events-none absolute inset-x-0 top-1/2 mx-auto h-12 max-w-3xl -translate-y-1/2 bg-[radial-gradient(ellipse_at_center,rgba(47,123,255,0.35),transparent_70%)] blur-md" />
       </div>
 
       <div className="relative mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12">

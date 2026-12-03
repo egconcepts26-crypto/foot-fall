@@ -161,12 +161,12 @@ export function Header() {
           : "bg-transparent"
       }`}
     >
-      <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-3 px-4 py-3.5 sm:gap-4 sm:px-6 sm:py-4 xl:gap-6 xl:px-10 2xl:gap-8 2xl:px-12">
+      <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-3 px-4 py-3.5 sm:gap-4 sm:px-6 sm:py-4 xl:gap-5 xl:px-8 2xl:gap-7 2xl:px-12">
         <Logo className="shrink-0" />
 
         {/* Full nav only on xl+ so mid widths (e.g. 1100px) use the compact menu */}
         <nav
-          className="hidden min-w-0 flex-1 items-center justify-center gap-4 xl:flex 2xl:gap-7"
+          className="hidden min-w-0 flex-1 items-center justify-center gap-3 xl:flex 2xl:gap-5"
           aria-label="Primary"
         >
           {navLinks.map((link) => {
@@ -179,7 +179,7 @@ export function Header() {
                 key={link.href}
                 href={link.href}
                 data-active={active}
-                className={`nav-link whitespace-nowrap text-[0.6rem] font-medium uppercase tracking-[0.1em] transition-colors 2xl:text-[0.68rem] 2xl:tracking-[0.16em] ${
+                className={`nav-link whitespace-nowrap text-[0.55rem] font-semibold uppercase tracking-[0.12em] transition-colors 2xl:text-[0.62rem] 2xl:tracking-[0.14em] ${
                   active
                     ? "text-ff-gold"
                     : "text-white/90 hover:text-white"

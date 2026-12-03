@@ -1,17 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 800" preserveAspectRatio="xMidYMid slice">
   <defs>
     <radialGradient id="glow" cx="50%" cy="55%" r="55%">
-      <stop offset="0%" stop-color="#1a6b45" stop-opacity="0.55"/>
-      <stop offset="45%" stop-color="#0a3a28" stop-opacity="0.35"/>
-      <stop offset="100%" stop-color="#001a11" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#1a4f9c" stop-opacity="0.55"/>
+      <stop offset="45%" stop-color="#0a2a5c" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#020a1c" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="horizon" cx="50%" cy="100%" r="70%">
-      <stop offset="0%" stop-color="#c5a059" stop-opacity="0.35"/>
-      <stop offset="35%" stop-color="#1f8a55" stop-opacity="0.25"/>
-      <stop offset="100%" stop-color="#001a11" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#e6b92e" stop-opacity="0.35"/>
+      <stop offset="35%" stop-color="#2f7bff" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#020a1c" stop-opacity="0"/>
     </radialGradient>
     <pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse">
-      <circle cx="1.2" cy="1.2" r="0.7" fill="#7ec9a0" fill-opacity="0.35"/>
+      <circle cx="1.2" cy="1.2" r="0.7" fill="#7db4ff" fill-opacity="0.35"/>
     </pattern>
     <mask id="land">
       <!-- Simplified continents -->
@@ -35,10 +35,10 @@
       <circle cx="1280" cy="520" r="10" fill="white"/>
     </mask>
   </defs>
-  <rect width="1600" height="800" fill="#001a11"/>
+  <rect width="1600" height="800" fill="#020a1c"/>
   <rect width="1600" height="800" fill="url(#glow)"/>
   <rect width="1600" height="800" fill="url(#horizon)"/>
   <ellipse cx="800" cy="420" rx="520" ry="280" fill="url(#dots)" mask="url(#land)" opacity="0.85"/>
-  <ellipse cx="800" cy="420" rx="520" ry="280" fill="none" stroke="#2d8f5f" stroke-opacity="0.25" stroke-width="1.5"/>
-  <ellipse cx="800" cy="420" rx="420" ry="220" fill="none" stroke="#c5a059" stroke-opacity="0.12" stroke-width="1"/>
+  <ellipse cx="800" cy="420" rx="520" ry="280" fill="none" stroke="#3d86ff" stroke-opacity="0.25" stroke-width="1.5"/>
+  <ellipse cx="800" cy="420" rx="420" ry="220" fill="none" stroke="#e6b92e" stroke-opacity="0.12" stroke-width="1"/>
 </svg>

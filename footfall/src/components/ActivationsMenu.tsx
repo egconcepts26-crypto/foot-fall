@@ -162,18 +162,18 @@ function ProductIcon({ name, className }: { name: string; className?: string }) 
 
 const iconColors = [
   "text-ff-gold bg-ff-gold/15 ring-1 ring-ff-gold/30",
-  "text-[#8fd4b8] bg-white/5 ring-1 ring-white/10",
-  "text-[#d4b36e] bg-ff-gold/12 ring-1 ring-ff-gold/25",
-  "text-[#b8e0d0] bg-[#0a3a28] ring-1 ring-ff-gold/15",
+  "text-[#8cc4ff] bg-white/5 ring-1 ring-white/10",
+  "text-[#f0c85a] bg-ff-gold/12 ring-1 ring-ff-gold/25",
+  "text-[#b9d6ff] bg-[#0a2a55] ring-1 ring-ff-gold/15",
   "text-[#f0c08a] bg-ff-gold/10 ring-1 ring-ff-gold/20",
   "text-ff-gold-light bg-white/[0.06] ring-1 ring-ff-gold/20",
 ];
 
 const mobileIconColors = [
   "text-ff-gold bg-ff-gold/15 ring-1 ring-ff-gold/25",
-  "text-[#8fd4b8] bg-[#0a3a28]/55 ring-1 ring-ff-gold/15",
-  "text-[#d4b36e] bg-ff-gold/12 ring-1 ring-ff-gold/20",
-  "text-[#b8e0d0] bg-[#0f4a34]/50 ring-1 ring-white/10",
+  "text-[#8cc4ff] bg-[#0a2a55]/55 ring-1 ring-ff-gold/15",
+  "text-[#f0c85a] bg-ff-gold/12 ring-1 ring-ff-gold/20",
+  "text-[#b9d6ff] bg-[#103a70]/50 ring-1 ring-white/10",
   "text-[#f0c08a] bg-ff-gold/10 ring-1 ring-ff-gold/15",
   "text-ff-gold-light bg-white/5 ring-1 ring-ff-gold/20",
 ];
