@@ -235,11 +235,6 @@ export function Header() {
       </div>
 
       <div
-        className="pointer-events-none h-px w-full bg-gradient-to-r from-transparent via-[#e6b92e]/85 to-transparent shadow-[0_0_12px_rgba(230,185,46,0.45)]"
-        aria-hidden
-      />
-
-      <div
         id="mobile-nav"
         className={`border-t border-ff-gold/15 bg-ff-green-deep xl:hidden ${
           open ? "block" : "hidden"

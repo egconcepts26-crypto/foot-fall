@@ -13,12 +13,22 @@ export function Hero() {
   return (
     <section className="relative overflow-hidden bg-ff-green-deep lg:aspect-[16/9]">
       <div className="relative min-h-[36rem] lg:absolute lg:inset-0 lg:min-h-0">
+        {/* Mobile / tablet: portrait crop of the artwork */}
+        <Image
+          src="/images/hero-bg-mobile-v2.jpg"
+          alt=""
+          fill
+          priority
+          className="object-cover object-center lg:hidden"
+          sizes="100vw"
+        />
+        {/* Desktop (lg+): full 16:9 artwork, unchanged */}
         <Image
           src="/images/hero-bg.jpg"
           alt="FOOTFALL GLOBAL destination experience in Dubai at night"
           fill
           priority
-          className="object-cover object-[62%_center] lg:object-fill"
+          className="hidden object-cover lg:block lg:object-fill"
           sizes="100vw"
         />
 
