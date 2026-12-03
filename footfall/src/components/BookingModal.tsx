@@ -501,7 +501,7 @@ export function BookingModal({
           aria-hidden
         />
 
-        <div className="relative border-b border-ff-gold/15 bg-[linear-gradient(180deg,rgba(197,160,89,0.06)_0%,transparent_100%)] px-5 pb-5 pt-5 sm:px-8 sm:pb-6 sm:pt-6">
+        <div className="relative border-b border-ff-gold/15 bg-[linear-gradient(180deg,rgba(230,185,46,0.06)_0%,transparent_100%)] px-5 pb-5 pt-5 sm:px-8 sm:pb-6 sm:pt-6">
           <button
             type="button"
             onClick={onClose}
@@ -918,7 +918,7 @@ export function BookingModal({
               </div>
 
               {/* Charges — sticky on desktop */}
-              <aside className="border-t border-ff-gold/15 bg-[linear-gradient(180deg,#002117_0%,#00150f_100%)] px-5 py-5 sm:px-6 sm:py-6 lg:border-l lg:border-t-0">
+              <aside className="border-t border-ff-gold/15 bg-[linear-gradient(180deg,#04122b_0%,#020a1c_100%)] px-5 py-5 sm:px-6 sm:py-6 lg:border-l lg:border-t-0">
                 <div className="lg:sticky lg:top-6">
                   <p className="text-[0.62rem] font-semibold uppercase tracking-[0.24em] text-ff-gold/80">
                     Charges Panel

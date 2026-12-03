@@ -47,12 +47,20 @@ export function PageHero({
         </>
       ) : (
         <>
-          <div className="absolute inset-0 texture-green" />
+          <Image
+            src="/images/frame-navy-gold.jpg"
+            alt=""
+            fill
+            priority
+            className="object-cover object-center"
+            sizes="100vw"
+          />
+          <div className="absolute inset-0 bg-ff-green-deep/55" />
           <div
-            className="pointer-events-none absolute inset-0 opacity-30"
+            className="pointer-events-none absolute inset-0 opacity-40"
             style={{
               background:
-                "radial-gradient(ellipse at top right, rgba(197,160,89,0.18), transparent 50%)",
+                "radial-gradient(ellipse at top right, rgba(230,185,46,0.2), transparent 50%)",
             }}
           />
         </>

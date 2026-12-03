@@ -130,6 +130,88 @@ export function IconConsult({ className }: IconProps) {
   );
 }
 
+export function IconStar({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 48 48" fill="none" className={className} aria-hidden>
+      <path
+        d="M24 8.5l3.9 7.9 8.7 1.3-6.3 6.1 1.5 8.7L24 28.3l-7.8 4.2 1.5-8.7-6.3-6.1 8.7-1.3L24 8.5Z"
+        stroke="currentColor"
+        strokeWidth="1.25"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+export function IconLayers({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 48 48" fill="none" className={className} aria-hidden>
+      <path
+        d="M24 11 10 18.5 24 26l14-7.5L24 11Z"
+        stroke="currentColor"
+        strokeWidth="1.25"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M10 24.5 24 32l14-7.5"
+        stroke="currentColor"
+        strokeWidth="1.25"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M10 30.5 24 38l14-7.5"
+        stroke="currentColor"
+        strokeWidth="1.25"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+export function IconCalendar({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 48 48" fill="none" className={className} aria-hidden>
+      <rect
+        x="10"
+        y="12"
+        width="28"
+        height="26"
+        rx="2.5"
+        stroke="currentColor"
+        strokeWidth="1.25"
+      />
+      <path
+        d="M10 20h28M17 8.5v7M31 8.5v7"
+        stroke="currentColor"
+        strokeWidth="1.25"
+        strokeLinecap="round"
+      />
+      <path
+        d="M16.5 26.5h3M22.5 26.5h3M28.5 26.5h3M16.5 32h3M22.5 32h3"
+        stroke="currentColor"
+        strokeWidth="1.4"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+export function IconPin({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 48 48" fill="none" className={className} aria-hidden>
+      <path
+        d="M24 8.5c-5.7 0-10.3 4.5-10.3 10.1 0 7.4 10.3 20.9 10.3 20.9s10.3-13.5 10.3-20.9C34.3 13 29.7 8.5 24 8.5Z"
+        stroke="currentColor"
+        strokeWidth="1.25"
+        strokeLinejoin="round"
+      />
+      <circle cx="24" cy="18.5" r="3.4" stroke="currentColor" strokeWidth="1.25" />
+    </svg>
+  );
+}
+
 export function IconQueue({ className }: IconProps) {
   return (
     <svg viewBox="0 0 40 40" fill="none" className={className} aria-hidden>
@@ -217,4 +299,8 @@ export const serviceIcons = {
   crowd: IconCrowd,
   chair: IconChair,
   consult: IconConsult,
+  star: IconStar,
+  layers: IconLayers,
+  calendar: IconCalendar,
+  pin: IconPin,
 } as const;
