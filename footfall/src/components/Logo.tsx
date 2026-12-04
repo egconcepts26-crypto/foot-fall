@@ -13,14 +13,14 @@ export function Logo({ className = "", href = "/" }: LogoProps) {
       className={`inline-flex shrink-0 items-center gap-2.5 sm:gap-3.5 ${className}`}
       aria-label="FOOTFALL GLOBAL LLC home"
     >
-      <span className="logo-crest h-11 w-11 sm:h-12 sm:w-12 md:h-14 md:w-14 xl:h-16 xl:w-16">
+      <span className="logo-crest h-9 w-9 sm:h-10 sm:w-10 md:h-11 md:w-11 xl:h-11 xl:w-11 2xl:h-12 2xl:w-12">
         <span className="logo-crest-mark" aria-hidden />
       </span>
       <span className="flex flex-col justify-center leading-none">
-        <span className="ff-heading logo-wordmark-shine !font-bold text-[1.25rem] !tracking-[0.08em] sm:text-[1.5rem] md:text-[1.65rem] xl:text-[1.9rem]">
+        <span className="ff-heading logo-wordmark-shine !font-bold text-[1.05rem] !tracking-[0.06em] sm:text-[1.2rem] md:text-[1.3rem] xl:text-[1.25rem] 2xl:text-[1.55rem]">
           FOOTFALL
         </span>
-        <span className="logo-global mt-1.5 text-[0.55rem] font-bold uppercase tracking-[0.24em] sm:mt-1.5 sm:text-[0.62rem] sm:tracking-[0.26em] md:text-[0.68rem] xl:text-[0.72rem]">
+        <span className="logo-global mt-1 text-[0.48rem] font-bold uppercase tracking-[0.2em] sm:text-[0.55rem] sm:tracking-[0.22em] md:text-[0.58rem] 2xl:text-[0.65rem]">
           GLOBAL
         </span>
       </span>

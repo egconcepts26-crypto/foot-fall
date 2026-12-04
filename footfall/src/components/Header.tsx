@@ -60,20 +60,22 @@ function UserAccountMenu({
     <div ref={rootRef} className="relative">
       <button
         type="button"
-        className="group inline-flex max-w-[9.5rem] items-center gap-2 whitespace-nowrap rounded-full border border-ff-gold/80 bg-transparent py-1.5 pl-1.5 pr-2.5 text-white transition hover:border-ff-gold hover:bg-ff-gold/10 xl:max-w-[11rem] xl:pr-3"
+        className="group inline-flex max-w-[9.5rem] items-center gap-1.5 whitespace-nowrap rounded-full border border-ff-gold/80 bg-transparent p-1.5 text-white transition hover:border-ff-gold hover:bg-ff-gold/10 xl:pr-2.5"
         aria-expanded={open}
         aria-controls={menuId}
+        aria-label={user.name}
         onClick={() => setOpen((value) => !value)}
       >
         <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-ff-gold/50 bg-ff-gold/15 text-[0.58rem] font-bold tracking-[0.08em] text-ff-gold">
           {getInitials(user.name)}
         </span>
-        <span className="min-w-0 truncate text-[0.58rem] font-semibold uppercase tracking-[0.12em] xl:text-[0.6rem]">
+        {/* Name only on very wide screens — saves space on laptops */}
+        <span className="hidden min-w-0 truncate text-[0.58rem] font-semibold uppercase tracking-[0.12em] min-[1600px]:inline">
           {getFirstName(user.name)}
         </span>
         <span
           aria-hidden
-          className={`text-[0.55rem] text-ff-gold transition ${open ? "rotate-180" : ""}`}
+          className={`hidden text-[0.55rem] text-ff-gold transition min-[1600px]:inline ${open ? "rotate-180" : ""}`}
         >
           ▾
         </span>
@@ -161,12 +163,15 @@ export function Header() {
           : "bg-transparent"
       }`}
     >
-      <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-3 px-4 py-3.5 sm:gap-4 sm:px-6 sm:py-4 xl:gap-5 xl:px-8 2xl:gap-7 2xl:px-12">
-        <Logo className="shrink-0" />
+      {/*
+        Full nav from xl (1280px) — typical laptops. Compact type/gaps +
+        3-column grid keep logo, links, and actions from overlapping.
+      */}
+      <div className="mx-auto grid max-w-[1440px] grid-cols-[1fr_auto] items-center gap-3 px-4 py-3.5 sm:gap-4 sm:px-6 sm:py-4 xl:grid-cols-[auto_minmax(0,1fr)_auto] xl:gap-3 xl:px-6 2xl:gap-5 2xl:px-10">
+        <Logo className="justify-self-start" />
 
-        {/* Full nav only on xl+ so mid widths (e.g. 1100px) use the compact menu */}
         <nav
-          className="hidden min-w-0 flex-1 items-center justify-center gap-3 xl:flex 2xl:gap-5"
+          className="hidden min-w-0 w-full items-center justify-center gap-x-3 xl:flex 2xl:gap-x-4 min-[1600px]:gap-x-5"
           aria-label="Primary"
         >
           {navLinks.map((link) => {
@@ -179,9 +184,9 @@ export function Header() {
                 key={link.href}
                 href={link.href}
                 data-active={active}
-                className={`nav-link whitespace-nowrap text-[0.55rem] font-semibold uppercase tracking-[0.12em] transition-colors 2xl:text-[0.62rem] 2xl:tracking-[0.14em] ${
+                className={`nav-link shrink-0 whitespace-nowrap text-[0.6rem] font-semibold uppercase tracking-[0.1em] transition-colors 2xl:text-[0.65rem] 2xl:tracking-[0.12em] min-[1600px]:text-[0.7rem] ${
                   active
-                    ? "text-ff-gold"
+                    ? "text-[#f2cc4d]"
                     : "text-white/90 hover:text-white"
                 }`}
               >
@@ -191,8 +196,8 @@ export function Header() {
           })}
         </nav>
 
-        <div className="flex shrink-0 items-center justify-end gap-2 sm:gap-2.5">
-          <div className="hidden items-center gap-2.5 xl:flex">
+        <div className="flex shrink-0 items-center justify-end justify-self-end gap-2 sm:gap-2.5">
+          <div className="hidden items-center gap-2 xl:flex 2xl:gap-2.5">
             {user ? (
               <UserAccountMenu user={user} onLogout={logout} />
             ) : (

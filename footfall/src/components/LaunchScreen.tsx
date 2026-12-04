@@ -7,9 +7,18 @@ type LaunchScreenProps = {
   onEnter: () => void;
 };
 
-/** Bright gold + bold — same weight for date & tagline; ! beats globals.css */
+/**
+ * Readable on the bright underwater video:
+ * dark halo for contrast + soft gold/white bloom for prominence.
+ */
 const goldText =
-  "!text-[#f7d764] !font-black uppercase [text-shadow:0_0_16px_rgba(247,215,100,0.55),0_1px_2px_rgba(0,0,0,0.5)]";
+  "!text-[#ffe28a] !font-black uppercase [text-shadow:0_1px_2px_rgba(0,0,0,0.95),0_0_4px_rgba(0,0,0,0.85),0_0_14px_rgba(0,0,0,0.55),0_0_22px_rgba(247,215,100,0.45)]";
+
+const whiteText =
+  "!text-white !font-semibold uppercase [text-shadow:0_1px_2px_rgba(0,0,0,0.95),0_0_6px_rgba(0,0,0,0.8),0_0_14px_rgba(0,0,0,0.45)]";
+
+const whiteTextSoft =
+  "!text-white/95 uppercase [text-shadow:0_1px_2px_rgba(0,0,0,0.9),0_0_5px_rgba(0,0,0,0.75),0_0_12px_rgba(0,0,0,0.4)]";
 
 /** Gold line + diamond flanks (exact mock style) */
 function GoldFlank({
@@ -94,11 +103,26 @@ export function LaunchScreen({ onEnter }: LaunchScreenProps) {
             : "/videos/launch-portrait-poster.jpg"
         }
         autoPlay
-        muted
         loop
         playsInline
         preload="auto"
         aria-hidden
+        ref={(node) => {
+          if (!node) return;
+          node.muted = false;
+          node.volume = 1;
+          void node.play().catch(() => {
+            // Unmuted autoplay often blocked until a gesture — start muted, unmute on tap
+            node.muted = true;
+            void node.play().catch(() => undefined);
+            const unmute = () => {
+              node.muted = false;
+              node.volume = 1;
+              void node.play().catch(() => undefined);
+            };
+            window.addEventListener("pointerdown", unmute, { once: true });
+          });
+        }}
       />
       <div
         className="relative z-10 mx-auto flex h-full w-full max-w-[26rem] flex-col items-center px-4 sm:max-w-xl sm:px-6 md:max-w-2xl lg:max-w-3xl"
@@ -113,12 +137,14 @@ export function LaunchScreen({ onEnter }: LaunchScreenProps) {
         <header className="mt-[4.5vh] flex shrink-0 flex-col items-center text-center sm:mt-[3vh] md:mt-[2vh]">
           {/* Mobile: two lines — pushed a bit lower into the light rays */}
           <div className="mt-[7vh] flex flex-col items-center md:mt-0 md:hidden">
-            <p className="!m-0 text-[clamp(0.55rem,2.8vw,0.72rem)] font-medium uppercase tracking-[0.28em] !text-white">
+            <p
+              className={`!m-0 text-[clamp(0.58rem,2.8vw,0.75rem)] tracking-[0.28em] ${whiteText}`}
+            >
               Officially launching on the
             </p>
             <GoldFlank className="mt-2" lineClassName="w-10 sm:w-14">
               <p
-                className={`!m-0 whitespace-nowrap font-sans text-[clamp(1.15rem,5.5vw,1.55rem)] tracking-[0.12em] ${goldText}`}
+                className={`!m-0 whitespace-nowrap font-sans text-[clamp(1.2rem,5.5vw,1.6rem)] tracking-[0.12em] ${goldText}`}
               >
                 8th of December
               </p>
@@ -129,10 +155,8 @@ export function LaunchScreen({ onEnter }: LaunchScreenProps) {
             className="mt-0 hidden md:flex"
             lineClassName="w-16 md:w-20 lg:w-28"
           >
-            <p className="!m-0 whitespace-nowrap font-sans text-[clamp(0.85rem,2.1vw,1.35rem)] uppercase tracking-[0.14em]">
-              <span className="font-medium !text-white">
-                Officially launching on the{" "}
-              </span>
+            <p className="!m-0 whitespace-nowrap font-sans text-[clamp(0.9rem,2.1vw,1.4rem)] uppercase tracking-[0.14em]">
+              <span className={whiteText}>Officially launching on the </span>
               <span className={goldText}>8th of December</span>
             </p>
           </GoldFlank>
@@ -164,7 +188,7 @@ export function LaunchScreen({ onEnter }: LaunchScreenProps) {
           <button
             type="button"
             onClick={onEnter}
-            className="inline-flex max-w-[95%] shrink-0 items-center justify-center rounded-full border border-[#e0b84a] bg-black/20 px-4 py-2 text-[clamp(0.44rem,1.2vw,0.58rem)] font-semibold uppercase tracking-[0.12em] text-white shadow-[0_0_16px_rgba(224,184,74,0.45)] backdrop-blur-[2px] transition hover:border-[#f7d764] hover:bg-[#d4af37]/15 sm:px-6 sm:py-2.5"
+            className="inline-flex max-w-[95%] shrink-0 items-center justify-center rounded-full border border-[#f0c85a] bg-black/45 px-5 py-2.5 text-[clamp(0.52rem,1.35vw,0.68rem)] font-bold uppercase tracking-[0.14em] text-white shadow-[0_0_18px_rgba(224,184,74,0.5),inset_0_0_12px_rgba(0,0,0,0.25)] backdrop-blur-[4px] transition hover:border-[#f7d764] hover:bg-black/55 sm:px-7 sm:py-3 [text-shadow:0_1px_2px_rgba(0,0,0,0.9),0_0_8px_rgba(0,0,0,0.55)]"
           >
             Click on the fingerprint, to enter →
           </button>
@@ -187,7 +211,9 @@ export function LaunchScreen({ onEnter }: LaunchScreenProps) {
               Experience the Formula of Attraction
             </p>
             <GoldFlank className="mt-2 sm:mt-2.5" lineClassName="w-7 sm:w-12 md:w-16">
-              <p className="!m-0 whitespace-nowrap text-[clamp(0.46rem,1.15vw,0.64rem)] font-normal uppercase tracking-[0.2em] !text-white">
+              <p
+                className={`!m-0 whitespace-nowrap text-[clamp(0.52rem,1.25vw,0.72rem)] tracking-[0.2em] ${whiteTextSoft}`}
+              >
                 Turning spaces into destinations
               </p>
             </GoldFlank>
@@ -202,19 +228,21 @@ export function LaunchScreen({ onEnter }: LaunchScreenProps) {
           >
             {units.map((unit, index) => (
               <div key={unit.label} className="flex items-center gap-1 sm:gap-2">
-                <div className="flex w-[clamp(2.85rem,8.5vw,4rem)] flex-col items-center justify-center rounded-[4px] border border-[#e0b84a] bg-black/35 px-1 py-1.5 shadow-[0_0_12px_rgba(224,184,74,0.35)] sm:py-2">
+                <div className="flex w-[clamp(2.85rem,8.5vw,4rem)] flex-col items-center justify-center rounded-[4px] border border-[#f0c85a] bg-black/55 px-1 py-1.5 shadow-[0_0_14px_rgba(224,184,74,0.4),0_4px_12px_rgba(0,0,0,0.35)] backdrop-blur-[2px] sm:py-2">
                   <span
                     className={`font-sans text-[clamp(0.95rem,2.6vw,1.35rem)] tabular-nums leading-none tracking-[0.04em] ${goldText}`}
                   >
                     {unit.value}
                   </span>
-                  <span className="mt-1 text-[clamp(0.36rem,0.85vw,0.48rem)] font-medium uppercase tracking-[0.14em] text-white/90">
+                  <span
+                    className={`mt-1 text-[clamp(0.4rem,0.9vw,0.52rem)] font-semibold tracking-[0.14em] ${whiteTextSoft}`}
+                  >
                     {unit.label}
                   </span>
                 </div>
                 {index < units.length - 1 ? (
                   <span
-                    className="pb-3 text-[clamp(0.8rem,2vw,1.05rem)] font-bold leading-none text-white sm:pb-3.5"
+                    className={`pb-3 text-[clamp(0.8rem,2vw,1.05rem)] font-bold leading-none sm:pb-3.5 ${whiteText}`}
                     aria-hidden
                   >
                     :
