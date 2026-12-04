@@ -219,107 +219,75 @@ p {
 @keyframes logoGlow {
   0%,
   100% {
-    filter: drop-shadow(0 0 3px rgba(232, 197, 71, 0.35));
+    filter: drop-shadow(0 0 2px rgba(232, 197, 71, 0.18));
   }
   50% {
-    filter: drop-shadow(0 0 10px rgba(242, 204, 77, 0.6));
+    filter: drop-shadow(0 0 4px rgba(242, 204, 77, 0.28));
   }
 }
 
-/* Wordmark: luminous gold matching the brand-film mockup */
+/* Wordmark: soft gold — no bloom / no animated shine */
 .logo-wordmark-shine {
   background-image: linear-gradient(
-    105deg,
-    #c9971f 0%,
-    #f2cc4d 28%,
-    #fff6cf 48%,
-    #f2cc4d 62%,
-    #e6b92e 100%
+    180deg,
+    #f2cc4d 0%,
+    #e6b92e 55%,
+    #c9971f 100%
   );
-  background-size: 220% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
   color: transparent;
-  filter: drop-shadow(0 0 8px rgba(242, 204, 77, 0.55))
-    drop-shadow(0 0 18px rgba(230, 185, 46, 0.28));
-  animation: textShineSweep 5s ease-in-out infinite;
+  filter: none;
+  opacity: 0.92;
 }
 
 .logo-global {
-  color: #f2cc4d;
-  text-shadow:
-    0 0 10px rgba(242, 204, 77, 0.55),
-    0 0 22px rgba(230, 185, 46, 0.3);
+  color: #e6b92e;
+  opacity: 0.9;
+  text-shadow: none;
 }
 
-/*
-  Mockup gold shine — metallic gradient + soft bloom used on
-  Our Brand Film / What We Deliver / card labels / duration.
-*/
+/* Soft gold labels — muted, no glow sweep */
 .text-shine-gold {
-  background-image: linear-gradient(
-    105deg,
-    #c9971f 0%,
-    #e6b92e 22%,
-    #fff6cf 48%,
-    #f2cc4d 68%,
-    #c9971f 100%
-  );
-  background-size: 220% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
-  filter: drop-shadow(0 0 6px rgba(242, 204, 77, 0.5))
-    drop-shadow(0 0 14px rgba(230, 185, 46, 0.25));
-  animation: textShineSweep 5.5s ease-in-out infinite;
+  color: #e6b92e;
+  -webkit-text-fill-color: #e6b92e;
+  background: none;
+  filter: none;
+  opacity: 0.88;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
 }
 
 .text-shine-gold-static {
-  color: #f2cc4d;
-  text-shadow:
-    0 0 8px rgba(242, 204, 77, 0.55),
-    0 0 18px rgba(230, 185, 46, 0.28),
-    0 1px 1px rgba(0, 0, 0, 0.35);
+  color: #e6b92e;
+  opacity: 0.9;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
 }
 
-@keyframes textShineSweep {
-  0%,
-  100% {
-    background-position: 100% 0;
-  }
-  50% {
-    background-position: 0% 0;
-  }
-}
-
-/* Soft white bloom on the main hero title (mockup) */
+/* Clean white hero title — no bloom */
 .text-shine-white {
   color: #ffffff;
-  text-shadow:
-    0 0 12px rgba(255, 255, 255, 0.22),
-    0 0 28px rgba(247, 215, 100, 0.12);
+  opacity: 0.96;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
 }
 
-/* Gold divider with a bright center hotspot */
+/* Subtle gold divider — no hotspot glow */
 .line-shine-gold {
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(230, 185, 46, 0.35) 18%,
-    #fff6cf 50%,
-    rgba(230, 185, 46, 0.35) 82%,
+    rgba(230, 185, 46, 0.45) 20%,
+    rgba(230, 185, 46, 0.7) 50%,
+    rgba(230, 185, 46, 0.45) 80%,
     transparent 100%
   );
-  box-shadow: 0 0 8px rgba(242, 204, 77, 0.45);
+  opacity: 0.75;
+  box-shadow: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .logo-crest,
-  .logo-crest-mark::after,
-  .logo-wordmark-shine,
-  .text-shine-gold {
+  .logo-crest-mark::after {
     animation: none;
   }
 }
@@ -362,10 +330,8 @@ p {
 }
 
 .nav-link[data-active="true"] {
-  color: #f2cc4d;
-  text-shadow:
-    0 0 8px rgba(242, 204, 77, 0.55),
-    0 0 16px rgba(230, 185, 46, 0.28);
+  color: #e6b92e;
+  text-shadow: none;
 }
 
 .nav-link::after {
@@ -374,16 +340,9 @@ p {
   left: 0;
   bottom: -5px;
   width: 0;
-  height: 1.5px;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    #e6b92e 20%,
-    #fff6cf 50%,
-    #e6b92e 80%,
-    transparent 100%
-  );
-  box-shadow: 0 0 8px rgba(242, 204, 77, 0.65);
+  height: 1px;
+  background: rgba(230, 185, 46, 0.85);
+  box-shadow: none;
   transition: width 0.25s ease;
 }
 

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ServicesBar } from "@/components/ServicesBar";
 
-const BRAND_FILM_DURATION = "02:48";
+const BRAND_FILM_DURATION = "00:47";
 
 /** Unmute once (launch / Watch Full Video). After that, respect the user's mute control. */
 function enableSound(el: HTMLVideoElement) {
@@ -107,10 +107,21 @@ export function Hero() {
 
   return (
     <section className="relative overflow-hidden bg-[#020a1c] lg:flex lg:h-[100svh] lg:flex-col lg:overflow-hidden">
-      <div className="pointer-events-none absolute inset-0" aria-hidden>
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_65%_35%,#0c2a55_0%,#020a1c_52%,#01050e_100%)]" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_15%_85%,rgba(230,185,46,0.07),transparent_45%)]" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_90%_10%,rgba(247,215,100,0.08),transparent_35%)]" />
+      {/* Full-bleed landing video background (muted loop) */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
+        <video
+          className="absolute inset-0 h-full w-full object-cover"
+          src="/videos/hero-landing-bg.mp4"
+          poster="/videos/hero-landing-bg-poster.jpg"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+        />
+        {/* Lighter navy wash — footage stays visible, text still readable */}
+        <div className="absolute inset-0 bg-[#020a1c]/38" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_65%_35%,rgba(12,42,85,0.22)_0%,rgba(2,10,28,0.52)_58%,rgba(1,5,14,0.72)_100%)]" />
       </div>
 
       {/* Top gold trail — sits under the header, not over content */}

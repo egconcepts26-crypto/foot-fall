@@ -59,8 +59,8 @@ export function ServicesBar({
                 <Icon
                   className={
                     compact
-                      ? "h-4 w-4 text-shine-gold-static drop-shadow-[0_0_6px_rgba(242,204,77,0.55)] sm:h-5 sm:w-5"
-                      : "h-8 w-8 text-shine-gold-static drop-shadow-[0_0_8px_rgba(242,204,77,0.55)] sm:h-9 sm:w-9"
+                      ? "h-4 w-4 text-shine-gold-static sm:h-5 sm:w-5"
+                      : "h-8 w-8 text-shine-gold-static sm:h-9 sm:w-9"
                   }
                 />
                 <p
