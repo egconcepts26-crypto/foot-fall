@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useState, type ReactNode } from "react";
 import { getCountdown, pad2, type CountdownParts } from "@/lib/launch";
 
@@ -49,6 +48,16 @@ function GoldFlank({
 
 export function LaunchScreen({ onEnter }: LaunchScreenProps) {
   const [parts, setParts] = useState<CountdownParts>(() => getCountdown());
+  const [isDesktop, setIsDesktop] = useState(false);
+
+  // Matches Tailwind's md breakpoint (768px): landscape video on desktop, portrait otherwise
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 768px)");
+    const update = () => setIsDesktop(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
 
   useEffect(() => {
     const prevOverflow = document.body.style.overflow;
@@ -72,26 +81,24 @@ export function LaunchScreen({ onEnter }: LaunchScreenProps) {
 
   return (
     <div className="fixed inset-0 z-[300] box-border w-full overflow-hidden bg-[#001018]">
-      {/* Mobile portrait bg — keep full vertical scene */}
-      <Image
-        src="/images/launch/bg-mobile.jpg"
-        alt=""
-        fill
-        priority
-        sizes="100vw"
-        className="object-cover object-center md:hidden"
-      />
-      {/*
-        Desktop landscape bg is wide (≈16:9). Pin to bottom so the glowing
-        seabed / swoosh is never cropped on tall monitors.
-      */}
-      <Image
-        src="/images/launch/bg-desktop.jpg"
-        alt=""
-        fill
-        priority
-        sizes="100vw"
-        className="hidden object-cover object-bottom md:block"
+      {/* Background video: portrait on phones, landscape on desktop (only one is loaded) */}
+      <video
+        key={isDesktop ? "landscape" : "portrait"}
+        className={`absolute inset-0 h-full w-full object-cover ${
+          isDesktop ? "object-bottom" : "object-center"
+        }`}
+        src={isDesktop ? "/videos/launch-landscape.mp4" : "/videos/launch-portrait.mp4"}
+        poster={
+          isDesktop
+            ? "/videos/launch-landscape-poster.jpg"
+            : "/videos/launch-portrait-poster.jpg"
+        }
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="auto"
+        aria-hidden
       />
       <div
         className="relative z-10 mx-auto flex h-full w-full max-w-[26rem] flex-col items-center px-4 sm:max-w-xl sm:px-6 md:max-w-2xl lg:max-w-3xl"
