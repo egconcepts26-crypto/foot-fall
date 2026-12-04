@@ -24,26 +24,31 @@ export const services = [
     line1: "Large",
     line2: "Audiences",
     icon: "crowd",
+    image: "/images/deliver/large-audiences.jpg",
   },
   {
     line1: "Iconic",
     line2: "Attractions",
     icon: "star",
+    image: "/images/deliver/iconic-attractions.jpg",
   },
   {
     line1: "Experiential",
     line2: "Activations",
     icon: "layers",
+    image: "/images/deliver/experiential-activations.jpg",
   },
   {
     line1: "Festivals",
     line2: "& Events",
     icon: "calendar",
+    image: "/images/deliver/festivals-events.jpg",
   },
   {
     line1: "Destination",
     line2: "Experiences",
     icon: "pin",
+    image: "/images/deliver/destination-experiences.jpg",
   },
 ] as const;
 

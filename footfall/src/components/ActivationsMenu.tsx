@@ -458,15 +458,16 @@ export function ActivationsMenu({
       <button
         ref={triggerRef}
         type="button"
-        className="group inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-ff-gold/80 bg-transparent py-1.5 pl-3.5 pr-1.5 text-[0.55rem] font-semibold uppercase tracking-[0.1em] text-white transition hover:border-ff-gold hover:bg-ff-gold/10 xl:gap-2.5 xl:py-2 xl:pl-4 xl:pr-2 xl:text-[0.58rem] xl:tracking-[0.12em]"
+        className="group inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-ff-gold/80 bg-transparent py-1.5 pl-2.5 pr-1.5 text-[0.48rem] font-semibold uppercase tracking-[0.06em] text-white transition hover:border-ff-gold hover:bg-ff-gold/10 2xl:gap-2 2xl:pl-3.5 2xl:text-[0.55rem] 2xl:tracking-[0.1em]"
         aria-expanded={menuOpen}
         aria-controls={menuId}
         onClick={() => setMenuOpen((v) => !v)}
       >
-        Create an Activation
+        <span className="2xl:hidden">Create</span>
+        <span className="hidden 2xl:inline">Create an Activation</span>
         <span
           aria-hidden
-          className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-ff-gold/50 text-[0.7rem] text-ff-gold transition group-hover:border-ff-gold group-hover:bg-ff-gold group-hover:text-ff-green-deep xl:h-7 xl:w-7 xl:text-[0.75rem] ${
+          className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-ff-gold/50 text-[0.7rem] text-ff-gold transition group-hover:border-ff-gold group-hover:bg-ff-gold group-hover:text-ff-green-deep ${
             menuOpen ? "rotate-90" : ""
           }`}
         >

@@ -226,27 +226,100 @@ p {
   }
 }
 
-/* Wordmark: static gold matching the hero "Destinations" (no shine) */
+/* Wordmark: luminous gold matching the brand-film mockup */
 .logo-wordmark-shine {
   background-image: linear-gradient(
-    180deg,
-    #fff2b8 0%,
-    #f2cc4d 50%,
-    #c9971f 100%
+    105deg,
+    #c9971f 0%,
+    #f2cc4d 28%,
+    #fff6cf 48%,
+    #f2cc4d 62%,
+    #e6b92e 100%
   );
+  background-size: 220% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
   color: transparent;
+  filter: drop-shadow(0 0 8px rgba(242, 204, 77, 0.55))
+    drop-shadow(0 0 18px rgba(230, 185, 46, 0.28));
+  animation: textShineSweep 5s ease-in-out infinite;
 }
 
 .logo-global {
   color: #f2cc4d;
+  text-shadow:
+    0 0 10px rgba(242, 204, 77, 0.55),
+    0 0 22px rgba(230, 185, 46, 0.3);
+}
+
+/*
+  Mockup gold shine — metallic gradient + soft bloom used on
+  Our Brand Film / What We Deliver / card labels / duration.
+*/
+.text-shine-gold {
+  background-image: linear-gradient(
+    105deg,
+    #c9971f 0%,
+    #e6b92e 22%,
+    #fff6cf 48%,
+    #f2cc4d 68%,
+    #c9971f 100%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  filter: drop-shadow(0 0 6px rgba(242, 204, 77, 0.5))
+    drop-shadow(0 0 14px rgba(230, 185, 46, 0.25));
+  animation: textShineSweep 5.5s ease-in-out infinite;
+}
+
+.text-shine-gold-static {
+  color: #f2cc4d;
+  text-shadow:
+    0 0 8px rgba(242, 204, 77, 0.55),
+    0 0 18px rgba(230, 185, 46, 0.28),
+    0 1px 1px rgba(0, 0, 0, 0.35);
+}
+
+@keyframes textShineSweep {
+  0%,
+  100% {
+    background-position: 100% 0;
+  }
+  50% {
+    background-position: 0% 0;
+  }
+}
+
+/* Soft white bloom on the main hero title (mockup) */
+.text-shine-white {
+  color: #ffffff;
+  text-shadow:
+    0 0 12px rgba(255, 255, 255, 0.22),
+    0 0 28px rgba(247, 215, 100, 0.12);
+}
+
+/* Gold divider with a bright center hotspot */
+.line-shine-gold {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(230, 185, 46, 0.35) 18%,
+    #fff6cf 50%,
+    rgba(230, 185, 46, 0.35) 82%,
+    transparent 100%
+  );
+  box-shadow: 0 0 8px rgba(242, 204, 77, 0.45);
 }
 
 @media (prefers-reduced-motion: reduce) {
   .logo-crest,
-  .logo-crest-mark::after {
+  .logo-crest-mark::after,
+  .logo-wordmark-shine,
+  .text-shine-gold {
     animation: none;
   }
 }
@@ -289,7 +362,10 @@ p {
 }
 
 .nav-link[data-active="true"] {
-  color: var(--ff-gold);
+  color: #f2cc4d;
+  text-shadow:
+    0 0 8px rgba(242, 204, 77, 0.55),
+    0 0 16px rgba(230, 185, 46, 0.28);
 }
 
 .nav-link::after {
@@ -298,8 +374,16 @@ p {
   left: 0;
   bottom: -5px;
   width: 0;
-  height: 1px;
-  background: var(--ff-gold);
+  height: 1.5px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    #e6b92e 20%,
+    #fff6cf 50%,
+    #e6b92e 80%,
+    transparent 100%
+  );
+  box-shadow: 0 0 8px rgba(242, 204, 77, 0.65);
   transition: width 0.25s ease;
 }
 
