@@ -167,7 +167,7 @@ export function Header() {
         Full nav from xl (1280px) — typical laptops. Compact type/gaps +
         3-column grid keep logo, links, and actions from overlapping.
       */}
-      <div className="mx-auto grid max-w-[1440px] grid-cols-[1fr_auto] items-center gap-3 px-4 py-3.5 sm:gap-4 sm:px-6 sm:py-4 xl:grid-cols-[auto_minmax(0,1fr)_auto] xl:gap-3 xl:px-6 2xl:gap-5 2xl:px-10">
+      <div className="mx-auto grid max-w-[1440px] grid-cols-[1fr_auto] items-center gap-3 px-4 py-3.5 sm:gap-4 sm:px-8 sm:py-4 xl:grid-cols-[auto_minmax(0,1fr)_auto] xl:gap-3 lg:px-12 2xl:gap-5">
         <Logo className="justify-self-start" />
 
         <nav

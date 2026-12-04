@@ -105,14 +105,22 @@ export function Hero() {
     ? "/videos/hero-bg-landscape-poster.jpg"
     : "/videos/hero-bg-portrait-poster.jpg";
 
+  const bgSrc = isDesktop
+    ? "/videos/hero-landing-bg.mp4"
+    : "/videos/hero-landing-bg-portrait.mp4";
+  const bgPoster = isDesktop
+    ? "/videos/hero-landing-bg-poster.jpg"
+    : "/videos/hero-landing-bg-portrait-poster.jpg";
+
   return (
     <section className="relative overflow-hidden bg-[#020a1c] lg:flex lg:h-[100svh] lg:flex-col lg:overflow-hidden">
       {/* Full-bleed landing video background (muted loop) */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
         <video
+          key={bgSrc}
           className="absolute inset-0 h-full w-full object-cover"
-          src="/videos/hero-landing-bg.mp4"
-          poster="/videos/hero-landing-bg-poster.jpg"
+          src={bgSrc}
+          poster={bgPoster}
           autoPlay
           muted
           loop
@@ -162,7 +170,7 @@ export function Hero() {
         Brand film row — aligned to the TOP below the header (not vertically
         centered), so a tall player cannot climb into the navbar.
       */}
-      <div className="relative z-[2] mx-auto grid w-full max-w-[1440px] flex-1 grid-cols-1 items-start gap-6 px-4 pb-2 pt-[6.75rem] sm:gap-8 sm:px-8 sm:pt-[7.25rem] lg:min-h-0 lg:grid-cols-[0.95fr_1.3fr] lg:gap-10 lg:overflow-visible lg:px-12 lg:pb-2 lg:pt-[7.5rem] xl:gap-12 xl:px-16">
+      <div className="relative z-[2] mx-auto grid w-full max-w-[1440px] flex-1 grid-cols-1 items-start gap-6 px-4 pb-2 pt-[6.75rem] sm:gap-8 sm:px-8 sm:pt-[7.25rem] lg:min-h-0 lg:grid-cols-[0.95fr_1.3fr] lg:gap-8 lg:overflow-visible lg:px-12 lg:pb-2 lg:pt-[7.5rem] xl:gap-10">
         <div className="fade-up max-w-xl self-center lg:max-w-none">
           <div className="flex items-center gap-3">
             <p className="text-shine-gold text-[0.6rem] font-semibold uppercase tracking-[0.3em] sm:text-[0.68rem]">
@@ -252,9 +260,9 @@ export function Hero() {
         </div>
       </div>
 
-      {/* Cards sit lower with breathing room under the video */}
-      <div className="relative z-[2] shrink-0 px-4 pb-6 pt-7 sm:px-8 lg:px-12 lg:pb-5 lg:pt-8 xl:px-16">
-        <div className="mx-auto mb-2 flex max-w-[1440px] items-center justify-center gap-4 sm:mb-2.5">
+      {/* Cards — same max-width + gutters as the brand-film row above */}
+      <div className="relative z-[2] mx-auto w-full max-w-[1440px] shrink-0 px-4 pb-6 pt-7 sm:px-8 lg:px-12 lg:pb-5 lg:pt-8">
+        <div className="mb-2 flex items-center justify-center gap-4 sm:mb-2.5">
           <span
             className="line-shine-gold h-px max-w-[9rem] flex-1 sm:max-w-[14rem]"
             aria-hidden
