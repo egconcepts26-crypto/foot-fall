@@ -133,16 +133,21 @@ export function LaunchScreen({ onEnter }: LaunchScreenProps) {
             "max(3.5rem, calc(env(safe-area-inset-bottom) + 5.5vh))",
         }}
       >
-        {/* —— TOP —— crest only, sized for balance with fingerprint */}
+        {/* —— TOP —— crest above, FOOTFALL GLOBAL on one line below */}
         <header className="mt-[4.5vh] flex shrink-0 flex-col items-center text-center sm:mt-[3vh] md:mt-[2vh]">
           <div
-            className="mt-[7vh] flex items-center justify-center drop-shadow-[0_2px_18px_rgba(0,0,0,0.65)] md:mt-0"
+            className="mt-[7vh] flex flex-col items-center drop-shadow-[0_2px_18px_rgba(0,0,0,0.65)] md:mt-0"
             role="img"
             aria-label="FOOTFALL GLOBAL"
           >
             <span className="logo-crest h-[4.75rem] w-[4.75rem] sm:h-[5.5rem] sm:w-[5.5rem] md:h-[6.25rem] md:w-[6.25rem]">
               <span className="logo-crest-mark" aria-hidden />
             </span>
+            <p
+              className={`!m-0 mt-5 whitespace-nowrap font-sans text-[clamp(0.85rem,2.2vw,1.35rem)] leading-none tracking-[0.14em] sm:mt-6 md:mt-7 ${goldText}`}
+            >
+              FOOTFALL GLOBAL
+            </p>
           </div>
         </header>
 
