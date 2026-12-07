@@ -31,7 +31,10 @@ export function Hero() {
   const [playing, setPlaying] = useState(false);
   const [started, setStarted] = useState(false);
   const filmRef = useRef<HTMLVideoElement>(null);
+  const filmFrameRef = useRef<HTMLDivElement>(null);
   const userMutedRef = useRef(false);
+  const userPausedRef = useRef(false);
+  const inViewRef = useRef(false);
 
   useEffect(() => {
     const mq = window.matchMedia("(min-width: 1024px)");
@@ -43,7 +46,8 @@ export function Hero() {
 
   useEffect(() => {
     const el = filmRef.current;
-    if (!el) return;
+    const frame = filmFrameRef.current;
+    if (!el || !frame) return;
 
     el.loop = true;
 
@@ -53,38 +57,93 @@ export function Hero() {
       el.muted = true;
     }
 
-    void el
-      .play()
-      .then(() => {
-        setPlaying(true);
-        setStarted(true);
-      })
-      .catch(() => setPlaying(false));
-
-    function unlock() {
-      if (!el) return;
-      brandFilmSoundUnlocked = true;
-      userMutedRef.current = false;
-      enableSound(el);
+    function tryPlay() {
+      if (!el || userPausedRef.current || !inViewRef.current) return;
+      if (brandFilmSoundUnlocked && !userMutedRef.current) {
+        enableSound(el);
+      } else {
+        el.muted = true;
+      }
       void el
         .play()
         .then(() => {
           setPlaying(true);
           setStarted(true);
         })
-        .catch(() => undefined);
+        .catch(() => {
+          // Unmuted autoplay can fail after scroll — fall back to muted.
+          if (!el.muted) {
+            el.muted = true;
+            void el
+              .play()
+              .then(() => {
+                setPlaying(true);
+                setStarted(true);
+              })
+              .catch(() => setPlaying(false));
+          } else {
+            setPlaying(false);
+          }
+        });
+    }
+
+    function pauseFilm() {
+      if (!el || el.paused) return;
+      el.pause();
+      setPlaying(false);
+    }
+
+    // DeSousa-style: only play when ~35%+ of the player is on screen.
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        const visible =
+          !!entry &&
+          entry.isIntersecting &&
+          entry.intersectionRatio >= 0.35;
+        inViewRef.current = visible;
+        if (visible) tryPlay();
+        else pauseFilm();
+      },
+      { threshold: [0, 0.2, 0.35, 0.5, 0.75] },
+    );
+    observer.observe(frame);
+
+    function unlock() {
+      if (!el) return;
+      brandFilmSoundUnlocked = true;
+      userMutedRef.current = false;
+      userPausedRef.current = false;
+      enableSound(el);
+      tryPlay();
     }
 
     const film = el;
     function onVolume() {
       userMutedRef.current = film.muted || film.volume === 0;
     }
+    function onPause() {
+      // Native controls / user pause — don't auto-resume until they play again.
+      if (!film.ended && inViewRef.current) {
+        userPausedRef.current = true;
+      }
+      setPlaying(false);
+    }
+    function onPlay() {
+      userPausedRef.current = false;
+      setPlaying(true);
+      setStarted(true);
+    }
 
     window.addEventListener("ff-entered", unlock);
     film.addEventListener("volumechange", onVolume);
+    film.addEventListener("pause", onPause);
+    film.addEventListener("play", onPlay);
     return () => {
+      observer.disconnect();
       window.removeEventListener("ff-entered", unlock);
       film.removeEventListener("volumechange", onVolume);
+      film.removeEventListener("pause", onPause);
+      film.removeEventListener("play", onPlay);
     };
   }, [isDesktop]);
 
@@ -93,6 +152,7 @@ export function Hero() {
     if (!el) return;
     brandFilmSoundUnlocked = true;
     userMutedRef.current = false;
+    userPausedRef.current = false;
     enableSound(el);
     void el
       .play()
@@ -247,7 +307,10 @@ export function Hero() {
 
           <div className="fade-up relative w-full min-w-0">
             <div className="relative overflow-hidden rounded-[0.4rem] border-2 border-ff-gold shadow-[0_0_0_1px_rgba(230,185,46,0.22),0_0_12px_rgba(230,185,46,0.18),0_12px_50px_rgba(0,0,0,0.45)]">
-              <div className="relative mx-auto aspect-[9/16] w-full max-w-[18rem] sm:max-w-[20rem] lg:mx-0 lg:aspect-[16/9.4] lg:max-w-none">
+              <div
+                ref={filmFrameRef}
+                className="relative mx-auto aspect-[9/16] w-full max-w-[18rem] sm:max-w-[20rem] lg:mx-0 lg:aspect-[16/9.4] lg:max-w-none"
+              >
                 <video
                   key={filmSrc}
                   ref={filmRef}
@@ -255,16 +318,10 @@ export function Hero() {
                   className="absolute inset-0 h-full w-full object-cover"
                   src={filmSrc}
                   poster={filmPoster}
-                  autoPlay
                   loop
                   playsInline
-                  preload="auto"
+                  preload="none"
                   controls={started}
-                  onPlay={() => {
-                    setPlaying(true);
-                    setStarted(true);
-                  }}
-                  onPause={() => setPlaying(false)}
                 />
 
                 {!started ? (
