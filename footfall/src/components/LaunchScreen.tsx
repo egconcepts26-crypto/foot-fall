@@ -136,12 +136,24 @@ export function LaunchScreen({ onEnter }: LaunchScreenProps) {
         {/* —— TOP —— crest above, FOOTFALL GLOBAL on one line below */}
         <header className="mt-[4.5vh] flex shrink-0 flex-col items-center text-center sm:mt-[3vh] md:mt-[2vh]">
           <div
-            className="mt-[7vh] flex flex-col items-center drop-shadow-[0_2px_18px_rgba(0,0,0,0.65)] md:mt-0"
+            className="mt-[7vh] flex flex-col items-center md:mt-0"
             role="img"
             aria-label="FOOTFALL GLOBAL"
           >
-            <span className="logo-crest h-[4.75rem] w-[4.75rem] sm:h-[5.5rem] sm:w-[5.5rem] md:h-[6.25rem] md:w-[6.25rem]">
-              <span className="logo-crest-mark" aria-hidden />
+            <span className="relative flex items-center justify-center">
+              <span
+                className="pointer-events-none absolute inset-[-28%] rounded-full bg-[radial-gradient(circle,rgba(247,215,100,0.55)_0%,rgba(0,0,0,0.35)_42%,transparent_72%)] blur-md"
+                aria-hidden
+              />
+              <span
+                className="logo-crest relative h-[7.5rem] w-[7.5rem] sm:h-[8.5rem] sm:w-[8.5rem] md:h-[9.5rem] md:w-[9.5rem]"
+                style={{
+                  filter:
+                    "drop-shadow(0 2px 6px rgba(0,0,0,0.95)) drop-shadow(0 0 18px rgba(247,215,100,0.85)) drop-shadow(0 0 36px rgba(230,185,46,0.55))",
+                }}
+              >
+                <span className="logo-crest-mark" aria-hidden />
+              </span>
             </span>
             <p
               className={`!m-0 mt-5 whitespace-nowrap font-sans text-[clamp(0.85rem,2.2vw,1.35rem)] leading-none tracking-[0.14em] sm:mt-6 md:mt-7 ${goldText}`}
