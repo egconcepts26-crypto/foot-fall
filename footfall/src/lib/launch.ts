@@ -1,5 +1,5 @@
-/** Official launch moment — 8 December 2026, 10:00 Asia/Dubai (UTC+4). */
-export const LAUNCH_AT = new Date("2026-12-08T06:00:00.000Z");
+/** Official launch moment — 15 December 2026, 10:00 Asia/Dubai (UTC+4). */
+export const LAUNCH_AT = new Date("2026-12-15T06:00:00.000Z");
 
 export type CountdownParts = {
   days: number;
