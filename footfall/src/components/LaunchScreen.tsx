@@ -133,33 +133,17 @@ export function LaunchScreen({ onEnter }: LaunchScreenProps) {
             "max(3.5rem, calc(env(safe-area-inset-bottom) + 5.5vh))",
         }}
       >
-        {/* —— TOP —— */}
+        {/* —— TOP —— crest only, sized for balance with fingerprint */}
         <header className="mt-[4.5vh] flex shrink-0 flex-col items-center text-center sm:mt-[3vh] md:mt-[2vh]">
-          {/* Mobile: two lines — pushed a bit lower into the light rays */}
-          <div className="mt-[7vh] flex flex-col items-center md:mt-0 md:hidden">
-            <p
-              className={`!m-0 text-[clamp(0.58rem,2.8vw,0.75rem)] tracking-[0.28em] ${whiteText}`}
-            >
-              Officially launching on the
-            </p>
-            <GoldFlank className="mt-2" lineClassName="w-10 sm:w-14">
-              <p
-                className={`!m-0 whitespace-nowrap font-sans text-[clamp(1.2rem,5.5vw,1.6rem)] tracking-[0.12em] ${goldText}`}
-              >
-                8th of December
-              </p>
-            </GoldFlank>
-          </div>
-          {/* Desktop: one line */}
-          <GoldFlank
-            className="mt-0 hidden md:flex"
-            lineClassName="w-16 md:w-20 lg:w-28"
+          <div
+            className="mt-[7vh] flex items-center justify-center drop-shadow-[0_2px_18px_rgba(0,0,0,0.65)] md:mt-0"
+            role="img"
+            aria-label="FOOTFALL GLOBAL"
           >
-            <p className="!m-0 whitespace-nowrap font-sans text-[clamp(0.9rem,2.1vw,1.4rem)] uppercase tracking-[0.14em]">
-              <span className={whiteText}>Officially launching on the </span>
-              <span className={goldText}>8th of December</span>
-            </p>
-          </GoldFlank>
+            <span className="logo-crest h-[4.75rem] w-[4.75rem] sm:h-[5.5rem] sm:w-[5.5rem] md:h-[6.25rem] md:w-[6.25rem]">
+              <span className="logo-crest-mark" aria-hidden />
+            </span>
+          </div>
         </header>
 
         {/* —— CENTER —— */}

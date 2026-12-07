@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ServicesBar } from "@/components/ServicesBar";
 
 const BRAND_FILM_DURATION = "00:47";
 
@@ -24,7 +23,7 @@ let brandFilmSoundUnlocked = false;
 /**
  * Homepage hero:
  * 1) Full-viewport cinematic background video (clear, unobstructed)
- * 2) Brand film + What We Deliver below
+ * 2) Brand film below
  */
 export function Hero() {
   const [isDesktop, setIsDesktop] = useState(false);
@@ -251,7 +250,7 @@ export function Hero() {
         </button>
       </section>
 
-      {/* ——— 2) Brand film + What We Deliver ——— */}
+      {/* ——— 2) Brand film ——— */}
       <section
         id="brand-film-section"
         className="relative overflow-hidden bg-[#020a1c] pb-8 pt-10 sm:pb-10 sm:pt-12 lg:pb-12 lg:pt-14"
@@ -343,24 +342,6 @@ export function Hero() {
               ) : null}
             </div>
           </div>
-        </div>
-
-        <div className="relative z-[2] mx-auto mt-10 w-full max-w-[1440px] px-4 sm:mt-12 sm:px-8 lg:mt-14 lg:px-12">
-          <div className="mb-2.5 flex items-center justify-center gap-4 sm:mb-3">
-            <span
-              className="line-shine-gold h-px max-w-[9rem] flex-1 sm:max-w-[14rem]"
-              aria-hidden
-            />
-            <h2 className="text-shine-gold shrink-0 font-display text-[0.75rem] font-semibold uppercase tracking-[0.3em] sm:text-[0.88rem]">
-              What We Deliver
-            </h2>
-            <span
-              className="line-shine-gold h-px max-w-[9rem] flex-1 sm:max-w-[14rem]"
-              aria-hidden
-            />
-          </div>
-
-          <ServicesBar cards compact />
         </div>
 
         <svg
