@@ -25,7 +25,17 @@ export function LaunchGate({ children }: { children: ReactNode }) {
       } catch {
         /* ignore */
       }
-      void film.play().catch(() => undefined);
+
+      // Only start playback when the brand film is actually on screen
+      // (same visibility gate as DeSousa). Off-screen unlock still
+      // primes unmuted play for when the user scrolls into view.
+      const rect = film.getBoundingClientRect();
+      const vh = window.innerHeight || 1;
+      const visiblePx = Math.min(rect.bottom, vh) - Math.max(rect.top, 0);
+      const ratio = rect.height > 0 ? visiblePx / rect.height : 0;
+      if (ratio >= 0.35) {
+        void film.play().catch(() => undefined);
+      }
     }
     window.dispatchEvent(new Event("ff-entered"));
     setEntered(true);
