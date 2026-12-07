@@ -113,7 +113,7 @@ export function Hero() {
     : "/videos/hero-landing-bg-portrait-poster.jpg";
 
   return (
-    <section className="relative overflow-hidden bg-[#020a1c] lg:flex lg:h-[100svh] lg:flex-col lg:overflow-hidden">
+    <section className="relative overflow-hidden bg-[#020a1c] lg:flex lg:min-h-[100svh] lg:flex-col [@media(min-height:860px)]:lg:h-[100svh] [@media(min-height:860px)]:lg:overflow-hidden">
       {/* Full-bleed landing video background (muted loop) */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
         <video
@@ -167,11 +167,11 @@ export function Hero() {
       </svg>
 
       {/*
-        Brand film row — aligned to the TOP below the header (not vertically
-        centered), so a tall player cannot climb into the navbar.
+        Brand film row — top-aligned, clipped inside the flex area so a tall
+        player cannot spill over the What We Deliver cards on short screens.
       */}
-      <div className="relative z-[2] mx-auto grid w-full max-w-[1440px] flex-1 grid-cols-1 items-start gap-6 px-4 pb-2 pt-[6.75rem] sm:gap-8 sm:px-8 sm:pt-[7.25rem] lg:min-h-0 lg:grid-cols-[0.95fr_1.3fr] lg:gap-8 lg:overflow-visible lg:px-12 lg:pb-2 lg:pt-[7.5rem] xl:gap-10">
-        <div className="fade-up max-w-xl self-center lg:max-w-none">
+      <div className="relative z-[2] mx-auto grid w-full max-w-[1440px] flex-1 grid-cols-1 items-start gap-5 px-4 pb-4 pt-[6.75rem] sm:gap-6 sm:px-8 sm:pt-[7.25rem] lg:min-h-0 lg:grid-cols-[1fr_1.15fr] lg:gap-6 lg:overflow-hidden lg:px-12 lg:pb-3 lg:pt-[7rem] xl:grid-cols-[0.95fr_1.25fr] xl:gap-8">
+        <div className="fade-up max-w-xl self-start lg:max-w-none lg:pt-2 xl:self-center xl:pt-0">
           <div className="flex items-center gap-3">
             <p className="text-shine-gold text-[0.6rem] font-semibold uppercase tracking-[0.3em] sm:text-[0.68rem]">
               Our Brand Film
@@ -182,12 +182,12 @@ export function Hero() {
             />
           </div>
 
-          <h1 className="text-shine-white mt-3 font-display text-[clamp(1.7rem,4.2vw,2.85rem)] font-semibold uppercase leading-[1.05] tracking-[0.05em] sm:mt-4">
+          <h1 className="text-shine-white mt-3 font-display text-[clamp(1.55rem,3.8vw,2.65rem)] font-semibold uppercase leading-[1.05] tracking-[0.05em] sm:mt-4">
             Experience
             <span className="block">Footfall Global</span>
           </h1>
 
-          <p className="mt-3 max-w-[28rem] text-[0.9rem] leading-[1.6] text-white/85 sm:mt-4 sm:text-[0.98rem]">
+          <p className="mt-3 max-w-[28rem] text-[0.88rem] leading-[1.55] text-white/85 sm:mt-4 sm:text-[0.95rem]">
             See how we turn ideas into iconic experiences, dynamic activations
             and destinations people love.
           </p>
@@ -214,10 +214,10 @@ export function Hero() {
           </div>
         </div>
 
-        {/* Player — room below so the frame is not clipped by the cards */}
-        <div className="fade-up relative w-full min-w-0 lg:self-center">
+        {/* Player — capped height so it never covers the deliver cards */}
+        <div className="fade-up relative w-full min-w-0 self-start xl:self-center">
           <div className="relative overflow-hidden rounded-[0.4rem] border-2 border-ff-gold shadow-[0_0_0_1px_rgba(230,185,46,0.22),0_0_12px_rgba(230,185,46,0.18),0_12px_50px_rgba(0,0,0,0.45)]">
-            <div className="relative aspect-[16/10] max-h-[min(40svh,22rem)] w-full lg:aspect-[16/9.2] lg:max-h-[min(42svh,24rem)]">
+            <div className="relative aspect-[16/10] max-h-[min(32svh,17rem)] w-full sm:max-h-[min(34svh,18.5rem)] lg:aspect-[16/9.5] lg:max-h-[min(34svh,19rem)] xl:max-h-[min(38svh,22rem)]">
               <video
                 key={filmSrc}
                 ref={filmRef}
@@ -260,9 +260,9 @@ export function Hero() {
         </div>
       </div>
 
-      {/* Cards — same max-width + gutters as the brand-film row above */}
-      <div className="relative z-[2] mx-auto w-full max-w-[1440px] shrink-0 px-4 pb-6 pt-7 sm:px-8 lg:px-12 lg:pb-5 lg:pt-8">
-        <div className="mb-2 flex items-center justify-center gap-4 sm:mb-2.5">
+      {/* Cards — clear space under the player; never overlapped */}
+      <div className="relative z-[3] mx-auto w-full max-w-[1440px] shrink-0 px-4 pb-6 pt-5 sm:px-8 lg:px-12 lg:pb-5 lg:pt-4 xl:pt-6">
+        <div className="mb-2.5 flex items-center justify-center gap-4 sm:mb-3">
           <span
             className="line-shine-gold h-px max-w-[9rem] flex-1 sm:max-w-[14rem]"
             aria-hidden
