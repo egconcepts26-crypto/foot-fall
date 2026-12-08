@@ -110,3 +110,11 @@ export const proofPoints = [
   "Brand Engagement",
   "Measurable Registration",
 ] as const;
+
+export const aboutSections = [
+  { id: "who", label: "Who We Are" },
+  { id: "vision", label: "Our Vision" },
+  { id: "mission", label: "Our Mission" },
+  { id: "formula", label: "Formula of Attraction" },
+  { id: "leadership", label: "Leadership" },
+] as const;

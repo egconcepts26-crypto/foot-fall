@@ -89,13 +89,11 @@ export function LaunchScreen({ onEnter }: LaunchScreenProps) {
   ];
 
   return (
-    <div className="fixed inset-0 z-[300] box-border w-full overflow-hidden bg-[#001018]">
-      {/* Background video: portrait on phones, landscape on desktop (only one is loaded) */}
+    <div className="fixed inset-0 z-[300] box-border h-[100dvh] w-full overflow-hidden bg-[#001018]">
+      {/* Full-viewport background — edge to edge on mobile + desktop */}
       <video
         key={isDesktop ? "landscape" : "portrait"}
-        className={`absolute inset-0 h-full w-full object-cover ${
-          isDesktop ? "object-bottom" : "object-center"
-        }`}
+        className="pointer-events-none absolute inset-0 h-full w-full min-h-full min-w-full object-cover object-center"
         src={isDesktop ? "/videos/launch-landscape.mp4" : "/videos/launch-portrait.mp4"}
         poster={
           isDesktop
@@ -104,6 +102,7 @@ export function LaunchScreen({ onEnter }: LaunchScreenProps) {
         }
         autoPlay
         loop
+        muted
         playsInline
         preload="auto"
         aria-hidden
@@ -127,44 +126,48 @@ export function LaunchScreen({ onEnter }: LaunchScreenProps) {
       <div
         className="relative z-10 mx-auto flex h-full w-full max-w-[26rem] flex-col items-center px-4 sm:max-w-xl sm:px-6 md:max-w-2xl lg:max-w-3xl"
         style={{
-          /* Leave room so countdown + bottom glow stay fully visible */
-          paddingTop: "max(3.25rem, calc(env(safe-area-inset-top) + 5vh))",
+          paddingTop: "max(0.75rem, env(safe-area-inset-top))",
           paddingBottom:
             "max(3.5rem, calc(env(safe-area-inset-bottom) + 5.5vh))",
         }}
       >
-        {/* —— TOP —— crest above, FOOTFALL GLOBAL on one line below */}
-        <header className="mt-[4.5vh] flex shrink-0 flex-col items-center text-center sm:mt-[3vh] md:mt-[2vh]">
+        {/* —— TOP —— crest left + FOOTFALL GLOBAL right (site lockup pattern) */}
+        <header className="flex shrink-0 flex-col items-center pt-2 text-center sm:pt-3 md:pt-4">
           <div
-            className="mt-[7vh] flex flex-col items-center md:mt-0"
+            className="inline-flex items-center gap-3 sm:gap-4 md:gap-5"
             role="img"
             aria-label="FOOTFALL GLOBAL"
           >
-            <span className="relative flex items-center justify-center">
+            <span className="relative flex shrink-0 items-center justify-center">
               <span
-                className="pointer-events-none absolute inset-[-28%] rounded-full bg-[radial-gradient(circle,rgba(247,215,100,0.55)_0%,rgba(0,0,0,0.35)_42%,transparent_72%)] blur-md"
+                className="pointer-events-none absolute inset-[-40%] rounded-full bg-[radial-gradient(circle,rgba(0,0,0,0.55)_0%,rgba(0,0,0,0.25)_45%,transparent_70%)]"
                 aria-hidden
               />
               <span
-                className="logo-crest relative h-[7.5rem] w-[7.5rem] sm:h-[8.5rem] sm:w-[8.5rem] md:h-[9.5rem] md:w-[9.5rem]"
-                style={{
-                  filter:
-                    "drop-shadow(0 2px 6px rgba(0,0,0,0.95)) drop-shadow(0 0 18px rgba(247,215,100,0.85)) drop-shadow(0 0 36px rgba(230,185,46,0.55))",
-                }}
-              >
+                className="pointer-events-none absolute inset-[-32%] rounded-full bg-[radial-gradient(circle,rgba(255,226,138,0.65)_0%,rgba(247,215,100,0.25)_40%,transparent_70%)] blur-md"
+                aria-hidden
+              />
+              <span className="launch-logo-crest relative h-[4.25rem] w-[4.25rem] sm:h-[5rem] sm:w-[5rem] md:h-[5.75rem] md:w-[5.75rem]">
                 <span className="logo-crest-mark" aria-hidden />
               </span>
             </span>
-            <p
-              className={`!m-0 mt-5 whitespace-nowrap font-sans text-[clamp(0.85rem,2.2vw,1.35rem)] leading-none tracking-[0.14em] sm:mt-6 md:mt-7 ${goldText}`}
-            >
-              FOOTFALL GLOBAL
-            </p>
+            <span className="flex flex-col justify-center text-left leading-none">
+              <span
+                className={`!m-0 whitespace-nowrap font-sans text-[clamp(1.15rem,3.6vw,1.85rem)] tracking-[0.1em] ${goldText}`}
+              >
+                FOOTFALL
+              </span>
+              <span
+                className={`!m-0 mt-1.5 whitespace-nowrap font-sans text-[clamp(0.55rem,1.6vw,0.78rem)] tracking-[0.28em] sm:mt-2 ${goldText}`}
+              >
+                GLOBAL
+              </span>
+            </span>
           </div>
         </header>
 
-        {/* —— CENTER —— */}
-        <div className="flex min-h-0 w-full flex-1 flex-col items-center justify-center gap-2.5 sm:gap-3.5">
+        {/* —— CENTER —— space above fingerprint, then enter controls */}
+        <div className="mt-8 flex min-h-0 w-full flex-1 flex-col items-center justify-center gap-2.5 sm:mt-10 sm:gap-3.5 md:mt-12">
           <button
             type="button"
             onClick={onEnter}
