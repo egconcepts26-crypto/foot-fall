@@ -148,6 +148,8 @@ export function Hero() {
 
   function playFilm() {
     const el = filmRef.current;
+    const frame = filmFrameRef.current;
+    frame?.scrollIntoView({ behavior: "smooth", block: "center" });
     if (!el) return;
     brandFilmSoundUnlocked = true;
     userMutedRef.current = false;
@@ -260,26 +262,32 @@ export function Hero() {
           aria-hidden
         />
 
-        <div className="relative z-[2] mx-auto grid w-full max-w-[1440px] grid-cols-1 items-center gap-8 px-4 sm:gap-10 sm:px-8 lg:grid-cols-[1fr_1.2fr] lg:gap-10 lg:px-12 xl:gap-12">
-          <div className="fade-up max-w-xl lg:max-w-none">
-            <div className="flex items-center gap-3">
-              <p className="text-shine-gold text-[0.6rem] font-semibold uppercase tracking-[0.3em] sm:text-[0.68rem]">
-                Our Brand Film
+        {/* Copy + film share the same full-width inset shell */}
+        <div className="relative z-[2] mx-auto w-full max-w-[1440px] px-4 sm:px-8 lg:px-12">
+          <div className="fade-up flex w-full flex-col gap-6 sm:gap-7 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
+            <div className="min-w-0 flex-1 text-left">
+              <div className="flex items-center gap-3">
+                <p className="text-shine-gold text-[0.6rem] font-semibold uppercase tracking-[0.3em] sm:text-[0.68rem]">
+                  Our Brand Film
+                </p>
+                <span
+                  className="line-shine-gold h-px w-12 sm:w-16 lg:w-24"
+                  aria-hidden
+                />
+              </div>
+
+              <h2 className="text-shine-white mt-3 font-display text-[clamp(1.55rem,3.8vw,2.65rem)] font-semibold uppercase leading-[1.05] tracking-[0.05em] sm:mt-4">
+                <span className="block sm:inline">Experience </span>
+                <span className="block sm:inline">Footfall Global</span>
+              </h2>
+
+              <p className="mt-3 max-w-[36rem] text-[0.9rem] leading-[1.55] text-white/85 sm:mt-4 sm:text-[0.98rem]">
+                See how we turn ideas into iconic experiences, dynamic
+                activations and destinations people love.
               </p>
-              <span className="line-shine-gold h-px w-12 sm:w-16" aria-hidden />
             </div>
 
-            <h2 className="text-shine-white mt-3 font-display text-[clamp(1.55rem,3.8vw,2.65rem)] font-semibold uppercase leading-[1.05] tracking-[0.05em] sm:mt-4">
-              Experience
-              <span className="block">Footfall Global</span>
-            </h2>
-
-            <p className="mt-3 max-w-[28rem] text-[0.9rem] leading-[1.55] text-white/85 sm:mt-4 sm:text-[0.98rem]">
-              See how we turn ideas into iconic experiences, dynamic activations
-              and destinations people love.
-            </p>
-
-            <div className="mt-5 flex flex-wrap items-center gap-4 sm:mt-6">
+            <div className="flex shrink-0 flex-wrap items-center gap-4 pb-0.5">
               <button
                 type="button"
                 onClick={playFilm}
@@ -304,43 +312,42 @@ export function Hero() {
             </div>
           </div>
 
-          <div className="fade-up relative w-full min-w-0">
-            <div
-              ref={filmFrameRef}
-              className="relative aspect-[9/16] w-full overflow-hidden rounded-[0.4rem] border-2 border-ff-gold shadow-[0_0_0_1px_rgba(230,185,46,0.22),0_0_12px_rgba(230,185,46,0.18),0_12px_50px_rgba(0,0,0,0.45)] lg:aspect-[16/9.4]"
-            >
-              <video
-                key={filmSrc}
-                ref={filmRef}
-                id="brand-film"
-                className="absolute inset-0 h-full w-full object-cover object-center"
-                src={filmSrc}
-                poster={filmPoster}
-                loop
-                playsInline
-                preload="none"
-                controls={started}
-              />
+          <div
+            ref={filmFrameRef}
+            id="brand-film-player"
+            className="fade-up relative mx-auto mt-8 aspect-[9/16] w-full max-w-[26rem] overflow-hidden rounded-[0.4rem] border-2 border-ff-gold shadow-[0_0_0_1px_rgba(230,185,46,0.22),0_0_12px_rgba(230,185,46,0.18),0_12px_50px_rgba(0,0,0,0.45)] sm:mt-10 lg:mt-10 lg:aspect-[16/9] lg:max-w-none"
+          >
+            <video
+              key={filmSrc}
+              ref={filmRef}
+              id="brand-film"
+              className="absolute inset-0 h-full w-full object-cover object-center"
+              src={filmSrc}
+              poster={filmPoster}
+              loop
+              playsInline
+              preload="none"
+              controls={started}
+            />
 
-              {!started ? (
-                <button
-                  type="button"
-                  onClick={playFilm}
-                  className="absolute inset-0 flex items-center justify-center bg-black/20 transition hover:bg-black/30"
-                  aria-label="Play brand film"
-                >
-                  <span className="flex h-14 w-14 items-center justify-center rounded-full border border-white/85 bg-white/15 text-white backdrop-blur-sm lg:h-16 lg:w-16">
-                    <svg
-                      viewBox="0 0 24 24"
-                      className="h-6 w-6 translate-x-[2px] fill-current lg:h-7 lg:w-7"
-                      aria-hidden
-                    >
-                      <path d="M8 5.5v13l11-6.5L8 5.5Z" />
-                    </svg>
-                  </span>
-                </button>
-              ) : null}
-            </div>
+            {!started ? (
+              <button
+                type="button"
+                onClick={playFilm}
+                className="absolute inset-0 flex items-center justify-center bg-black/20 transition hover:bg-black/30"
+                aria-label="Play brand film"
+              >
+                <span className="flex h-14 w-14 items-center justify-center rounded-full border border-white/85 bg-white/15 text-white backdrop-blur-sm lg:h-16 lg:w-16">
+                  <svg
+                    viewBox="0 0 24 24"
+                    className="h-6 w-6 translate-x-[2px] fill-current lg:h-7 lg:w-7"
+                    aria-hidden
+                  >
+                    <path d="M8 5.5v13l11-6.5L8 5.5Z" />
+                  </svg>
+                </span>
+              </button>
+            ) : null}
           </div>
         </div>
 
