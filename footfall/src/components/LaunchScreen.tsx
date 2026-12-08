@@ -56,7 +56,7 @@ function GoldFlank({
 }
 
 export function LaunchScreen({ onEnter }: LaunchScreenProps) {
-  const [parts, setParts] = useState<CountdownParts>(() => getCountdown());
+  const [parts, setParts] = useState<CountdownParts | null>(null);
   const [isDesktop, setIsDesktop] = useState(false);
 
   // Matches Tailwind's md breakpoint (768px): landscape video on desktop, portrait otherwise
@@ -73,6 +73,7 @@ export function LaunchScreen({ onEnter }: LaunchScreenProps) {
     const prevHtmlOverflow = document.documentElement.style.overflow;
     document.body.style.overflow = "hidden";
     document.documentElement.style.overflow = "hidden";
+    setParts(getCountdown());
     const id = window.setInterval(() => setParts(getCountdown()), 1000);
     return () => {
       document.body.style.overflow = prevOverflow;
@@ -82,10 +83,10 @@ export function LaunchScreen({ onEnter }: LaunchScreenProps) {
   }, []);
 
   const units = [
-    { label: "DAYS", value: pad2(parts.days) },
-    { label: "HOURS", value: pad2(parts.hours) },
-    { label: "MINUTES", value: pad2(parts.minutes) },
-    { label: "SECONDS", value: pad2(parts.seconds) },
+    { label: "DAYS", value: parts ? pad2(parts.days) : "--" },
+    { label: "HOURS", value: parts ? pad2(parts.hours) : "--" },
+    { label: "MINUTES", value: parts ? pad2(parts.minutes) : "--" },
+    { label: "SECONDS", value: parts ? pad2(parts.seconds) : "--" },
   ];
 
   return (
