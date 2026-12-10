@@ -73,7 +73,7 @@ export function ProofSection() {
             animal adoption and welfare.
           </p>
           <a
-            href="#home-feature-video"
+            href="#home-adihex-video"
             className="btn-outline-gold mt-6 inline-flex sm:mt-7"
           >
             Video
@@ -132,7 +132,7 @@ export function ProofSection() {
         />
         <div className="flex justify-center pt-8 sm:pt-9">
           <Link
-            href="/case-studies/adihex-2026"
+            href="#home-adihex-video"
             className="text-center text-[0.78rem] font-semibold uppercase tracking-[0.22em] text-white transition hover:text-[#f2cc4d] sm:text-[0.88rem]"
           >
             Proof of concept at ADIHEX

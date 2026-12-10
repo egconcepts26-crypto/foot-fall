@@ -58,7 +58,7 @@ export function Hero() {
 
     function tryPlay() {
       if (!el || userPausedRef.current || !inViewRef.current) return;
-      if (brandFilmSoundUnlocked && !userMutedRef.current) {
+      if (!userMutedRef.current) {
         enableSound(el);
       } else {
         el.muted = true;
