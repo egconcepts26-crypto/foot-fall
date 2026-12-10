@@ -171,7 +171,7 @@ export function Header() {
         <Logo className="justify-self-start" />
 
         <nav
-          className="hidden min-w-0 w-full items-center justify-center gap-x-3 xl:flex 2xl:gap-x-4 min-[1600px]:gap-x-5"
+          className="hidden min-w-0 w-full items-center justify-center gap-x-4 xl:flex 2xl:gap-x-6 min-[1600px]:gap-x-8"
           aria-label="Primary"
         >
           {navLinks.map((link) => {

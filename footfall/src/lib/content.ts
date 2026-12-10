@@ -1,10 +1,9 @@
 export const navLinks = [
   { href: "/", label: "Home" },
   { href: "/about", label: "Who We Are" },
-  { href: "/technology", label: "What We Do" },
   { href: "/experiences", label: "Our Attractions" },
-  { href: "/case-studies", label: "Our Projects" },
-  { href: "/news", label: "Upcoming Experiences" },
+  { href: "/videos", label: "Video Archive" },
+  { href: "/partner", label: "Partner With Us" },
   { href: "/contact", label: "Contact Us" },
 ] as const;
 
@@ -13,11 +12,43 @@ export const companyContact = {
   email: "info@footfall.ae",
   emailHref: "mailto:info@footfall.ae",
   phone: "04 5064510",
+  phoneDisplay: "+971 4 506 4510",
   phoneHref: "tel:+97145064510",
   poBox: "P.O. Box 417541",
+  address: "Dubai, United Arab Emirates",
+  mapsHref:
+    "https://www.google.com/maps/search/?api=1&query=Dubai%2C%20United%20Arab%20Emirates",
   website: "www.footfall.ae",
   websiteHref: "https://www.footfall.ae",
 } as const;
+
+export const socialLinks = [
+  {
+    id: "linkedin",
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/search/results/all/?keywords=FOOTFALL%20GLOBAL",
+  },
+  {
+    id: "instagram",
+    label: "Instagram",
+    href: "https://www.instagram.com/footfall.global?jplx=cmR5czNxaThxazc4",
+  },
+  {
+    id: "youtube",
+    label: "YouTube",
+    href: "https://www.youtube.com/results?search_query=FOOTFALL+GLOBAL",
+  },
+  {
+    id: "tiktok",
+    label: "TikTok",
+    href: "https://www.tiktok.com/search?q=FOOTFALL%20GLOBAL",
+  },
+  {
+    id: "facebook",
+    label: "Facebook",
+    href: "https://www.facebook.com/search/top?q=FOOTFALL%20GLOBAL",
+  },
+] as const;
 
 export const services = [
   {
@@ -105,10 +136,19 @@ export const featuredExperiences = [
 ] as const;
 
 export const proofPoints = [
-  "Visitor Queues",
-  "Social Sharing",
-  "Brand Engagement",
-  "Measurable Registration",
+  "1,200+ Leads",
+  "50k+ Shares",
+  "Brand Awareness",
+  "A Stronger Cause",
+] as const;
+
+export const homeCapabilities = [
+  { title: "Experiential Activations", icon: "layers" },
+  { title: "Digital Experiences", icon: "phone" },
+  { title: "Event Technology", icon: "gear" },
+  { title: "Drone Management", icon: "drone" },
+  { title: "Event Environments", icon: "chair" },
+  { title: "Consultation & Development", icon: "consult" },
 ] as const;
 
 export const aboutSections = [
