@@ -226,6 +226,7 @@ export function VideoArchive() {
       userMutedRef.current = el.muted || el.volume === 0;
     }
     function onPause() {
+      if (!el) return;
       if (!el.ended && inViewRef.current) userPausedRef.current = true;
     }
     function onPlay() {
