@@ -199,7 +199,7 @@ export default function PartnerPage() {
             aria-hidden
           />
           <div
-            className="absolute inset-0 bg-[linear-gradient(180deg,rgba(2,10,28,0.72)_0%,rgba(2,10,28,0.52)_35%,rgba(2,10,28,0.72)_75%,rgba(2,10,28,0.88)_100%)] lg:bg-[linear-gradient(180deg,rgba(2,10,28,0.4)_0%,transparent_20%,transparent_58%,rgba(2,10,28,0.5)_86%,rgba(2,10,28,0.7)_100%)]"
+            className="absolute inset-0 bg-[linear-gradient(180deg,rgba(2,10,28,0.48)_0%,rgba(2,10,28,0.18)_36%,rgba(2,10,28,0.22)_72%,rgba(2,10,28,0.52)_100%)] lg:bg-[linear-gradient(180deg,rgba(2,10,28,0.4)_0%,transparent_20%,transparent_58%,rgba(2,10,28,0.5)_86%,rgba(2,10,28,0.7)_100%)]"
             aria-hidden
           />
         </div>
@@ -239,7 +239,7 @@ export default function PartnerPage() {
             {pillars.map((pillar, index) => (
               <li
                 key={pillar.title}
-                className={`min-w-0 rounded-xl border border-[#e6b92e]/30 bg-[#041024]/75 px-4 py-5 text-center shadow-[0_8px_24px_rgba(0,0,0,0.35)] backdrop-blur-sm lg:rounded-none lg:border-0 lg:bg-transparent lg:px-2.5 lg:py-0 lg:shadow-none lg:backdrop-blur-none ${
+                className={`min-w-0 rounded-xl border border-[#e6b92e]/30 bg-[#041024]/60 px-4 py-5 text-center shadow-[0_8px_24px_rgba(0,0,0,0.3)] backdrop-blur-[2px] lg:rounded-none lg:border-0 lg:bg-transparent lg:px-2.5 lg:py-0 lg:shadow-none lg:backdrop-blur-none ${
                   index > 0 ? "lg:border-l lg:border-white/20" : ""
                 }`}
               >

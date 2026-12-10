@@ -394,12 +394,12 @@ function MissionPanel() {
                 key={`${card.title}-mobile`}
                 className="flex flex-col overflow-hidden rounded-[0.35rem] border border-ff-gold/40 bg-[#04122b]"
               >
-                <div className="relative aspect-[3/4] w-full bg-[#020a1c]">
+                <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#020a1c]">
                   <Image
                     src={card.image}
                     alt={card.alt}
                     fill
-                    className="h-full w-full object-contain object-center"
+                    className="h-full w-full object-cover object-center"
                     sizes="100vw"
                   />
                 </div>
