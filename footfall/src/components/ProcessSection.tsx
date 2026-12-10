@@ -2,7 +2,7 @@ import { processSteps } from "@/lib/content";
 
 export function ProcessSection() {
   return (
-    <section className="relative overflow-hidden pb-6 pt-1 sm:pb-8 sm:pt-2 lg:pb-8">
+    <section className="relative overflow-hidden bg-[#020a1c] pb-10 pt-2 sm:pb-12 sm:pt-3 lg:pb-14">
       <div className="relative mb-7 sm:mb-9" aria-hidden>
         <div className="mx-auto h-px max-w-[1440px] bg-gradient-to-r from-transparent via-ff-gold/65 to-transparent" />
         <div className="pointer-events-none absolute inset-x-0 top-1/2 mx-auto h-12 max-w-3xl -translate-y-1/2 bg-[radial-gradient(ellipse_at_center,rgba(47,123,255,0.35),transparent_70%)] blur-md" />

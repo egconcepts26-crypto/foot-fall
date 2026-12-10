@@ -58,28 +58,26 @@ export function ProofSection() {
   }, []);
 
   return (
-    <section ref={ref} className="relative overflow-hidden pb-6 pt-10 sm:pb-8 sm:pt-14 lg:pb-10 lg:pt-16">
+    <section ref={ref} className="relative overflow-hidden bg-[#020a1c] pb-8 pt-10 sm:pb-10 sm:pt-14 lg:pb-12 lg:pt-16">
       <div className="relative mx-auto grid max-w-[1440px] gap-8 px-4 sm:gap-10 sm:px-8 lg:grid-cols-[1.05fr_0.95fr_1fr] lg:items-center lg:gap-6 lg:px-12 xl:gap-8">
         <div className="text-center sm:text-left">
           <h2 className="ff-heading text-[1.55rem] tracking-[0.1em] sm:text-[1.85rem] md:text-[2.15rem] lg:text-[2.35rem]">
-            <span className="block">Real People.</span>
-            <span className="block">Real Results.</span>
+            <span className="block !text-white">Real People.</span>
+            <span className="block !text-white">Real Results.</span>
           </h2>
           <div className="mx-auto mt-3.5 h-px w-12 bg-ff-gold sm:mx-0 sm:mt-4 sm:w-14" aria-hidden />
-          <p className="mx-auto mt-5 max-w-md text-[0.9rem] font-normal leading-[1.7] text-white sm:mx-0 sm:mt-5 sm:text-[0.95rem]">
-            FOOTFALL GLOBAL&apos;s first major Abu Dhabi activation at ADIHEX
-            2026 demonstrated the model in practice. An approximately 4m × 4m
-            Giant Claw activation created a visible attraction, generated queues
-            and encouraged visitors to participate while supporting the wider
-            objective of increasing awareness around dogs and cats requiring
-            adoption, care and responsible rehoming.
+          <p className="mx-auto mt-5 max-w-md text-[0.9rem] font-normal leading-[1.7] text-white/90 sm:mx-0 sm:mt-5 sm:text-[0.95rem]">
+            Our first major activation at ADIHEX 2026 in Abu Dhabi created a
+            huge attraction, generating 4,700+ registered visitors and an
+            unforgettable experience while supporting the important cause of
+            animal adoption and welfare.
           </p>
-          <Link
-            href="/case-studies/adihex-2026"
+          <a
+            href="#home-feature-video"
             className="btn-outline-gold mt-6 inline-flex sm:mt-7"
           >
-            View Case Study
-          </Link>
+            Video
+          </a>
         </div>
 
         <div className="text-center">
@@ -124,6 +122,21 @@ export function ProofSection() {
           <p className="absolute bottom-7 right-4 max-w-[11.5rem] rotate-[-8deg] font-[family-name:var(--font-great-vibes)] text-[1.65rem] leading-tight text-ff-gold sm:bottom-9 sm:right-5 sm:max-w-[13rem] sm:text-[2rem]">
             Experiences For A Better Tomorrow
           </p>
+        </div>
+      </div>
+
+      <div className="relative mx-auto mt-10 max-w-[1440px] px-4 sm:mt-12 sm:px-8 lg:px-12">
+        <div
+          className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-[#e6b92e]/70 to-transparent sm:inset-x-16"
+          aria-hidden
+        />
+        <div className="flex justify-center pt-8 sm:pt-9">
+          <Link
+            href="/case-studies/adihex-2026"
+            className="text-center text-[0.78rem] font-semibold uppercase tracking-[0.22em] text-white transition hover:text-[#f2cc4d] sm:text-[0.88rem]"
+          >
+            Proof of concept at ADIHEX
+          </Link>
         </div>
       </div>
     </section>

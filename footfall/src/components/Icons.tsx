@@ -292,6 +292,21 @@ export function IconPlay({ className }: IconProps) {
   );
 }
 
+export function IconDrone({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 48 48" fill="none" className={className} aria-hidden>
+      <rect x="20" y="20" width="8" height="8" rx="1.2" stroke="currentColor" strokeWidth="1.25" />
+      <path d="M12 18h8M28 18h8M12 30h8M28 30h8" stroke="currentColor" strokeWidth="1.25" />
+      <circle cx="10" cy="18" r="3.2" stroke="currentColor" strokeWidth="1.25" />
+      <circle cx="38" cy="18" r="3.2" stroke="currentColor" strokeWidth="1.25" />
+      <circle cx="10" cy="30" r="3.2" stroke="currentColor" strokeWidth="1.25" />
+      <circle cx="38" cy="30" r="3.2" stroke="currentColor" strokeWidth="1.25" />
+      <path d="M24 20v-5" stroke="currentColor" strokeWidth="1.25" />
+      <circle cx="24" cy="12" r="2.2" stroke="currentColor" strokeWidth="1.25" />
+    </svg>
+  );
+}
+
 export const serviceIcons = {
   lightbulb: IconLightbulb,
   phone: IconPhone,
@@ -303,4 +318,13 @@ export const serviceIcons = {
   layers: IconLayers,
   calendar: IconCalendar,
   pin: IconPin,
+} as const;
+
+export const capabilityIcons = {
+  layers: IconLayers,
+  phone: IconPhone,
+  gear: IconGear,
+  drone: IconDrone,
+  chair: IconChair,
+  consult: IconConsult,
 } as const;
