@@ -11,7 +11,13 @@ export default function HomePage() {
       <Hero />
       <HomeCapabilities />
       <ProofSection />
-      <HomeFeatureVideo />
+      <HomeFeatureVideo
+        id="home-adihex-video"
+        src="/videos/home-adihex-claw.mp4"
+        poster="/videos/home-adihex-claw-poster.jpg"
+        label="Play proof of concept at ADIHEX"
+        caption
+      />
       <ProcessSection />
     </>
   );
