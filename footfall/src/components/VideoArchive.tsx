@@ -180,7 +180,7 @@ export function VideoArchive() {
 
   return (
     <div className="relative z-[1] mx-auto max-w-[1440px] px-4 pb-14 sm:px-8 sm:pb-16 lg:px-12">
-      <div className="relative mx-auto mt-6 max-w-5xl sm:mt-8">
+      <div className="relative mt-6 w-full sm:mt-8">
         <h2 className="mb-4 text-center font-display text-[clamp(1.35rem,3.2vw,2.35rem)] font-semibold tracking-[0.04em] sm:mb-5">
           <span className="text-white">{featured.title}</span>
         </h2>
@@ -216,7 +216,7 @@ export function VideoArchive() {
         </div>
       </div>
 
-      <ul className="mx-auto mt-8 grid max-w-5xl scroll-mt-24 grid-cols-2 gap-3 sm:mt-10 sm:gap-4 lg:grid-cols-4">
+      <ul className="mt-8 grid w-full scroll-mt-24 grid-cols-2 gap-3 sm:mt-10 sm:gap-5 lg:grid-cols-4">
         {VIDEOS.map((item) => {
           const selected = item.id === featured.id;
           return (
@@ -240,7 +240,7 @@ export function VideoArchive() {
                     alt=""
                     fill
                     className="object-cover transition duration-500 group-hover:scale-105"
-                    sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 240px"
+                    sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
                   />
                   <span className="absolute inset-0 bg-black/20" />
                   <span className="absolute inset-0 flex items-center justify-center">
