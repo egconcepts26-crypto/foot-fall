@@ -110,18 +110,16 @@ export function ProofSection() {
           </div>
         </div>
 
-        <div className="relative min-h-[260px] overflow-hidden sm:min-h-[400px] lg:min-h-[440px]">
-          <Image
-            src="/images/proof-dog.png"
-            alt="Experiences for a better tomorrow"
-            fill
-            className="object-cover object-[center_20%]"
-            sizes="(max-width: 1024px) 100vw, 33vw"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-ff-green-deep/70 via-transparent to-transparent" />
-          <p className="absolute bottom-7 right-4 max-w-[11.5rem] rotate-[-8deg] font-[family-name:var(--font-great-vibes)] text-[1.65rem] leading-tight text-ff-gold sm:bottom-9 sm:right-5 sm:max-w-[13rem] sm:text-[2rem]">
-            Experiences For A Better Tomorrow
-          </p>
+        <div>
+          <div className="relative min-h-[260px] overflow-hidden sm:min-h-[400px] lg:min-h-[440px]">
+            <Image
+              src="/images/proof-dog-home.png"
+              alt="Experiences for a better tomorrow"
+              fill
+              className="object-cover object-center"
+              sizes="(max-width: 1024px) 100vw, 33vw"
+            />
+          </div>
         </div>
       </div>
 

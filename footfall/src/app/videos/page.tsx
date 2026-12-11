@@ -64,8 +64,8 @@ function GoldTrail({
 export default function VideosPage() {
   return (
     <section className="relative overflow-hidden bg-[#020a1c] pt-[5.5rem] sm:pt-[5.75rem] lg:pt-[6rem]">
-      <div className="relative isolate min-h-[16.5rem] overflow-hidden sm:min-h-[20rem] lg:min-h-[24rem]">
-        <div className="pointer-events-none absolute inset-0 sm:hidden">
+      <div className="relative isolate overflow-hidden sm:min-h-[20rem] lg:min-h-[24rem]">
+        <div className="relative aspect-[16/7] w-full sm:hidden">
           <Image
             src="/images/videos/hero.jpg"
             alt=""

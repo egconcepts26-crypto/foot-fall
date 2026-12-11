@@ -275,7 +275,7 @@ export default function ExperiencesPage() {
   return (
     <div className="overflow-x-hidden bg-[#020a1c] pt-[5.5rem] sm:pt-[5.75rem] lg:pt-[6rem]">
       <section className="relative">
-        <div className="absolute inset-0 overflow-hidden">
+        <div className="absolute inset-0 hidden overflow-hidden lg:block">
           <Image
             src="/images/contact/plaza.jpg"
             alt=""
@@ -358,7 +358,7 @@ export default function ExperiencesPage() {
       </div>
 
       <section className="relative overflow-hidden">
-        <div className="absolute inset-0">
+        <div className="relative aspect-[16/10] w-full lg:absolute lg:inset-0 lg:aspect-auto">
           <Image
             src="/images/attractions/what-we-do.jpg"
             alt="FOOTFALL destination experience"
@@ -367,11 +367,11 @@ export default function ExperiencesPage() {
             sizes="100vw"
           />
           <div
-            className="absolute inset-0 bg-[linear-gradient(90deg,rgba(2,10,28,0.88)_0%,rgba(2,10,28,0.55)_42%,rgba(2,10,28,0.22)_100%)]"
+            className="hidden lg:block lg:absolute lg:inset-0 lg:bg-[linear-gradient(90deg,rgba(2,10,28,0.88)_0%,rgba(2,10,28,0.55)_42%,rgba(2,10,28,0.22)_100%)]"
             aria-hidden
           />
           <div
-            className="absolute inset-0 bg-[linear-gradient(180deg,rgba(2,10,28,0.35)_0%,transparent_30%,rgba(2,10,28,0.72)_100%)]"
+            className="hidden lg:block lg:absolute lg:inset-0 lg:bg-[linear-gradient(180deg,rgba(2,10,28,0.35)_0%,transparent_30%,rgba(2,10,28,0.72)_100%)]"
             aria-hidden
           />
         </div>

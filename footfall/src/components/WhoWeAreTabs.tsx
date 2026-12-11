@@ -261,12 +261,12 @@ function WhoPanel() {
   return (
     <SceneFrame
       trailId="who"
-      className="min-h-[30rem] lg:h-[calc(100svh-7rem)] lg:max-h-[46rem]"
+      className="lg:h-[calc(100svh-7rem)] lg:max-h-[46rem]"
     >
       <div className="absolute inset-0 bg-[#020a1c]" aria-hidden />
-      <div className="absolute inset-y-0 right-0 w-full lg:w-[76%]">
+      <div className="relative aspect-[16/10] w-full lg:absolute lg:inset-y-0 lg:right-0 lg:aspect-auto lg:w-[76%]">
         <Image
-          src="/images/about/who-scene.jpg"
+          src="/images/about/who-scene-claw-v2.jpg"
           alt="Family at a FOOTFALL Big Claw activation with Dubai skyline beyond"
           fill
           priority
@@ -275,10 +275,10 @@ function WhoPanel() {
         />
       </div>
       <div
-        className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(2,10,28,0.72)_0%,rgba(2,10,28,0.54)_55%,rgba(2,10,28,0.82)_100%)] lg:bg-[linear-gradient(90deg,#020a1c_0%,#020a1c_24%,rgba(2,10,28,0.88)_36%,rgba(2,10,28,0.45)_48%,transparent_64%)]"
+        className="pointer-events-none absolute inset-0 hidden lg:block lg:bg-[linear-gradient(90deg,#020a1c_0%,#020a1c_24%,rgba(2,10,28,0.88)_36%,rgba(2,10,28,0.45)_48%,transparent_64%)]"
         aria-hidden
       />
-      <div className="relative z-[1] mx-auto flex min-h-[30rem] w-full max-w-[1440px] items-center px-4 py-14 sm:px-8 sm:py-16 lg:h-full lg:px-12 lg:py-8">
+      <div className="relative z-[1] mx-auto flex w-full max-w-[1440px] items-center px-4 py-8 sm:px-8 sm:py-10 lg:h-full lg:px-12 lg:py-8">
         <div className="max-w-[32rem] lg:max-w-[34rem]">
           <Eyebrow>Who We Are</Eyebrow>
           <h2 className="mt-3 font-display text-[clamp(1.4rem,3.4vw,2.45rem)] font-semibold uppercase leading-[1.05] tracking-[0.04em] text-white sm:mt-4">
@@ -315,10 +315,10 @@ function VisionPanel() {
   return (
     <SceneFrame
       trailId="vision"
-      className="min-h-[30rem] lg:h-[calc(100svh-7rem)] lg:max-h-[46rem]"
+      className="lg:h-[calc(100svh-7rem)] lg:max-h-[46rem]"
     >
       <div className="absolute inset-0 bg-[#020a1c]" aria-hidden />
-      <div className="absolute inset-y-0 right-0 w-full lg:w-[76%]">
+      <div className="relative aspect-[16/10] w-full lg:absolute lg:inset-y-0 lg:right-0 lg:aspect-auto lg:w-[76%]">
         <Image
           src="/images/about/vision-scene.jpg"
           alt="Dusk waterfront destination in Dubai with geodesic dome and skyline"
@@ -328,10 +328,10 @@ function VisionPanel() {
         />
       </div>
       <div
-        className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(2,10,28,0.72)_0%,rgba(2,10,28,0.54)_55%,rgba(2,10,28,0.82)_100%)] lg:bg-[linear-gradient(90deg,#020a1c_0%,#020a1c_24%,rgba(2,10,28,0.88)_36%,rgba(2,10,28,0.45)_48%,transparent_64%)]"
+        className="pointer-events-none absolute inset-0 hidden lg:block lg:bg-[linear-gradient(90deg,#020a1c_0%,#020a1c_24%,rgba(2,10,28,0.88)_36%,rgba(2,10,28,0.45)_48%,transparent_64%)]"
         aria-hidden
       />
-      <div className="relative z-[1] mx-auto flex min-h-[30rem] w-full max-w-[1440px] items-center px-4 py-14 sm:px-8 sm:py-16 lg:h-full lg:px-12 lg:py-8">
+      <div className="relative z-[1] mx-auto flex w-full max-w-[1440px] items-center px-4 py-8 sm:px-8 sm:py-10 lg:h-full lg:px-12 lg:py-8">
         <div className="max-w-[32rem]">
           <Eyebrow>Our Vision</Eyebrow>
           <h2 className="mt-4 font-display text-[clamp(1.4rem,3.4vw,2.5rem)] font-semibold uppercase leading-[1.06] tracking-[0.04em] text-white">
@@ -472,19 +472,21 @@ function MissionPanel() {
 
 function FormulaPanel() {
   return (
-    <SceneFrame trailId="formula" className="w-full min-h-[30rem]">
-      <Image
-        src="/images/about/formula-scene.jpg"
-        alt="Night plaza with geodesic dome and Dubai skyline"
-        fill
-        className="h-full w-full object-cover object-center"
-        sizes="100vw"
-      />
+    <SceneFrame trailId="formula" className="w-full lg:min-h-[30rem]">
+      <div className="relative aspect-[16/10] w-full lg:absolute lg:inset-0 lg:aspect-auto">
+        <Image
+          src="/images/about/formula-scene.jpg"
+          alt="Night plaza with geodesic dome and Dubai skyline"
+          fill
+          className="h-full w-full object-cover object-center"
+          sizes="100vw"
+        />
+      </div>
       <div
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(2,10,28,0.7)_0%,rgba(2,10,28,0.45)_40%,transparent_72%)]"
+        className="pointer-events-none absolute inset-0 hidden bg-[radial-gradient(ellipse_at_center,rgba(2,10,28,0.7)_0%,rgba(2,10,28,0.45)_40%,transparent_72%)] lg:block"
         aria-hidden
       />
-      <div className="relative z-[1] mx-auto flex w-full max-w-[1440px] flex-col items-center px-4 py-14 text-center sm:px-8 sm:py-16 lg:px-12 lg:py-16">
+      <div className="relative z-[1] mx-auto flex w-full max-w-[1440px] flex-col items-center px-4 py-10 text-center sm:px-8 sm:py-12 lg:px-12 lg:py-16">
         <p className="text-[0.62rem] font-semibold uppercase tracking-[0.32em] text-white/90 sm:text-[0.7rem]">
           Our Philosophy
         </p>

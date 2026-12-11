@@ -198,7 +198,7 @@ function ContactRow({
 export default function ContactPage() {
   return (
     <section className="relative min-h-[100svh] overflow-hidden bg-[#020a1c] pt-[5.5rem] sm:pt-[5.75rem] lg:pt-[6rem]">
-      <div className="absolute inset-0">
+      <div className="relative aspect-[16/9] w-full lg:absolute lg:inset-0 lg:aspect-auto">
         <Image
           src="/images/contact/plaza.jpg"
           alt="Night plaza with The Big Claw attraction"
@@ -208,11 +208,11 @@ export default function ContactPage() {
           sizes="100vw"
         />
         <div
-          className="absolute inset-0 bg-[linear-gradient(180deg,rgba(2,10,28,0.72)_0%,rgba(2,10,28,0.22)_28%,rgba(2,10,28,0.18)_58%,rgba(2,10,28,0.62)_100%)]"
+          className="hidden lg:block lg:absolute lg:inset-0 lg:bg-[linear-gradient(180deg,rgba(2,10,28,0.72)_0%,rgba(2,10,28,0.22)_28%,rgba(2,10,28,0.18)_58%,rgba(2,10,28,0.62)_100%)]"
           aria-hidden
         />
         <div
-          className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_42%,rgba(2,10,28,0.42)_100%)]"
+          className="hidden lg:block lg:absolute lg:inset-0 lg:bg-[radial-gradient(ellipse_at_center,transparent_42%,rgba(2,10,28,0.42)_100%)]"
           aria-hidden
         />
       </div>
@@ -231,10 +231,10 @@ export default function ContactPage() {
           </p>
         </header>
 
-        <div className="mt-8 grid flex-1 items-center gap-10 pb-6 lg:mt-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(16rem,0.78fr)] lg:gap-14 xl:gap-16">
+        <div className="mt-8 grid flex-1 items-end gap-8 pb-6 lg:mt-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(16rem,0.78fr)] lg:gap-8 xl:gap-10">
           <ContactForm />
 
-          <div className="lg:pl-2 lg:pt-2">
+          <div className="rounded-[1.35rem] border border-[#e6b92e]/75 bg-[#07101c]/85 p-6 shadow-[0_0_0_1px_rgba(230,185,46,0.28),0_0_36px_rgba(230,185,46,0.22),0_24px_70px_rgba(0,0,0,0.5)] backdrop-blur-[3px] sm:p-7">
             <ul className="space-y-7">
               <ContactRow
                 icon={<IconPhone />}
