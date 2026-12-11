@@ -110,13 +110,14 @@ export function ProofSection() {
           </div>
         </div>
 
-        <div>
-          <div className="relative min-h-[260px] overflow-hidden sm:min-h-[400px] lg:min-h-[440px]">
+        <div className="flex items-center">
+          <div className="relative w-full overflow-hidden">
             <Image
-              src="/images/proof-dog-home.png"
-              alt="Experiences for a better tomorrow"
-              fill
-              className="object-cover object-center"
+              src="/images/proof-collage.jpg"
+              alt="FOOTFALL activations with visitors, families and branded claw machines at events"
+              width={1024}
+              height={768}
+              className="block h-auto w-full"
               sizes="(max-width: 1024px) 100vw, 33vw"
             />
           </div>
