@@ -184,8 +184,8 @@ function PillarIcon({ icon }: { icon: (typeof pillars)[number]["icon"] }) {
 export default function PartnerPage() {
   return (
     <section className="relative bg-[#020a1c] pt-[5.5rem] sm:pt-[5.75rem] lg:pt-[6rem]">
-      <div className="relative min-h-[calc(100svh-5.5rem)]">
-        <div className="absolute inset-0">
+      <div className="relative lg:min-h-[calc(100svh-5.5rem)]">
+        <div className="relative aspect-[16/10] w-full lg:absolute lg:inset-0 lg:aspect-auto">
           <Image
             src="/images/partner/handshake.jpg"
             alt="Partners shaking hands at a FOOTFALL destination"
@@ -195,11 +195,11 @@ export default function PartnerPage() {
             sizes="100vw"
           />
           <div
-            className="absolute inset-0 bg-[linear-gradient(90deg,rgba(2,10,28,0.78)_0%,rgba(2,10,28,0.42)_30%,rgba(2,10,28,0.08)_58%,rgba(2,10,28,0.18)_100%)]"
+            className="hidden lg:block lg:absolute lg:inset-0 lg:bg-[linear-gradient(90deg,rgba(2,10,28,0.78)_0%,rgba(2,10,28,0.42)_30%,rgba(2,10,28,0.08)_58%,rgba(2,10,28,0.18)_100%)]"
             aria-hidden
           />
           <div
-            className="absolute inset-0 bg-[linear-gradient(180deg,rgba(2,10,28,0.48)_0%,rgba(2,10,28,0.18)_36%,rgba(2,10,28,0.22)_72%,rgba(2,10,28,0.52)_100%)] lg:bg-[linear-gradient(180deg,rgba(2,10,28,0.4)_0%,transparent_20%,transparent_58%,rgba(2,10,28,0.5)_86%,rgba(2,10,28,0.7)_100%)]"
+            className="hidden lg:block lg:absolute lg:inset-0 lg:bg-[linear-gradient(180deg,rgba(2,10,28,0.4)_0%,transparent_20%,transparent_58%,rgba(2,10,28,0.5)_86%,rgba(2,10,28,0.7)_100%)]"
             aria-hidden
           />
         </div>
@@ -265,21 +265,8 @@ export default function PartnerPage() {
         </div>
       </div>
 
-      <div className="relative h-[10.5rem] w-full overflow-hidden sm:h-[12.5rem] lg:h-[15rem] xl:h-[16.5rem]">
-        <Image
-          src="/images/partner/skyline-water.jpg"
-          alt="Dubai skyline at night across the water"
-          fill
-          className="scale-[1.55] object-cover object-[center_44%]"
-          sizes="100vw"
-        />
-        <div
-          className="absolute inset-x-0 top-0 h-10 bg-gradient-to-b from-[#020a1c] to-transparent"
-          aria-hidden
-        />
-        <GoldTrail id="partner-trail-sky" className="-top-2" />
-
-        <div className="absolute inset-x-0 top-[22%] z-[2] flex justify-center px-4 sm:top-[24%]">
+      <div className="relative flex flex-col lg:block">
+        <div className="flex justify-center bg-[#020a1c] px-4 py-6 lg:absolute lg:inset-x-0 lg:top-[22%] lg:z-[2] lg:bg-transparent lg:py-0">
           <Link
             href="/contact"
             className="inline-flex items-center gap-3 rounded-full border-[1.5px] border-[#f7d764] bg-gradient-to-b from-[#f6d45f] via-[#e6b92e] to-[#b8861e] py-2.5 pl-8 pr-2.5 text-[#1a1404] shadow-[0_8px_28px_rgba(0,0,0,0.45),0_0_24px_rgba(230,185,46,0.35)] transition hover:brightness-110 sm:gap-4 sm:py-3 sm:pl-10 sm:pr-3"
@@ -297,6 +284,21 @@ export default function PartnerPage() {
               </svg>
             </span>
           </Link>
+        </div>
+
+        <div className="relative h-[10.5rem] w-full overflow-hidden sm:h-[12.5rem] lg:h-[15rem] xl:h-[16.5rem]">
+          <Image
+            src="/images/partner/skyline-water.jpg"
+            alt="Dubai skyline at night across the water"
+            fill
+            className="scale-[1.55] object-cover object-[center_44%]"
+            sizes="100vw"
+          />
+          <div
+            className="absolute inset-x-0 top-0 h-10 bg-gradient-to-b from-[#020a1c] to-transparent"
+            aria-hidden
+          />
+          <GoldTrail id="partner-trail-sky" className="-top-2" />
         </div>
       </div>
     </section>

@@ -323,7 +323,7 @@ export function ActivationsMenu({
             onClick={openMobileSheet}
           >
             <span className="text-[0.68rem] font-bold uppercase tracking-[0.16em]">
-              Create an Activation
+              Our Services
             </span>
             <span
               aria-hidden
@@ -463,8 +463,7 @@ export function ActivationsMenu({
         aria-controls={menuId}
         onClick={() => setMenuOpen((v) => !v)}
       >
-        <span className="2xl:hidden">Create</span>
-        <span className="hidden 2xl:inline">Create an Activation</span>
+        <span>Our Services</span>
         <span
           aria-hidden
           className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-ff-gold/50 text-[0.7rem] text-ff-gold transition group-hover:border-ff-gold group-hover:bg-ff-gold group-hover:text-ff-green-deep ${

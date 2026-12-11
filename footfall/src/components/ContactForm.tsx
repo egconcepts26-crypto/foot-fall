@@ -223,7 +223,7 @@ export function ContactForm() {
 
   if (submitted) {
     return (
-      <div className={`${cardClass} px-6 py-12 text-center`}>
+      <div className={`${cardClass} self-end px-6 py-10 text-center lg:mt-auto`}>
         <h2 className="font-display text-[1.35rem] font-semibold uppercase tracking-[0.12em] text-[#f2cc4d]">
           Thank you
         </h2>
