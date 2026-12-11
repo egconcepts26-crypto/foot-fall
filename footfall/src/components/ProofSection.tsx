@@ -111,7 +111,7 @@ export function ProofSection() {
         </div>
 
         <div>
-          <div className="relative min-h-[260px] overflow-hidden sm:min-h-[400px] lg:min-h-[440px]">
+          <div className="relative aspect-[639/659] w-full overflow-hidden lg:aspect-auto lg:min-h-[440px]">
             <Image
               src="/images/proof-dog-home.png"
               alt="Experiences for a better tomorrow"
