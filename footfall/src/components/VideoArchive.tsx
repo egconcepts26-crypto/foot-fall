@@ -181,10 +181,6 @@ export function VideoArchive() {
   return (
     <div className="relative z-[1] mx-auto max-w-[1440px] px-4 pb-14 sm:px-8 sm:pb-16 lg:px-12">
       <div className="relative mt-6 w-full sm:mt-8">
-        <h2 className="mb-4 text-center font-display text-[clamp(1.35rem,3.2vw,2.35rem)] font-semibold tracking-[0.04em] sm:mb-5">
-          <span className="text-white">{featured.title}</span>
-        </h2>
-
         <div
           ref={frameRef}
           className="relative aspect-[16/9] w-full overflow-hidden rounded-[1.1rem] border-[1.5px] border-[#e6b92e] bg-black shadow-[0_0_0_1px_rgba(230,185,46,0.25),0_0_40px_rgba(230,185,46,0.2),0_24px_60px_rgba(0,0,0,0.45)]"
@@ -214,6 +210,10 @@ export function VideoArchive() {
             </button>
           ) : null}
         </div>
+
+        <h2 className="mt-4 text-center font-display text-[clamp(1.35rem,3.2vw,2.35rem)] font-semibold tracking-[0.04em] sm:mt-5">
+          <span className="text-white">{featured.title}</span>
+        </h2>
       </div>
 
       <ul className="mt-8 grid w-full scroll-mt-24 grid-cols-2 gap-3 sm:mt-10 sm:gap-5 lg:grid-cols-4">
