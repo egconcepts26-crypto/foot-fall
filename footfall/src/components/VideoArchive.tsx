@@ -165,7 +165,13 @@ export function VideoArchive() {
     userPausedRef.current = false;
     setActiveId(id);
     requestAnimationFrame(() => {
-      frameRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+      const frame = frameRef.current;
+      if (!frame) return;
+      const top = Math.max(
+        0,
+        frame.getBoundingClientRect().top + window.scrollY - 96,
+      );
+      window.scrollTo({ top, behavior: "smooth" });
     });
   }
 
