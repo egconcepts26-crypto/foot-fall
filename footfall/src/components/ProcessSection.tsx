@@ -19,11 +19,11 @@ export function ProcessSection() {
           <div className="mx-auto mt-3 h-px w-11 bg-ff-gold sm:mt-3.5 sm:w-12" aria-hidden />
         </div>
 
-        <ol className="mt-8 grid gap-8 sm:mt-9 sm:grid-cols-2 sm:gap-x-6 sm:gap-y-10 lg:mt-10 lg:grid-cols-5 lg:gap-0">
+        <ol className="mt-8 grid grid-cols-2 gap-x-4 gap-y-6 sm:mt-9 sm:gap-x-6 sm:gap-y-8 lg:mt-10 lg:grid-cols-4 lg:gap-0">
           {processSteps.map((step, index) => (
             <li
               key={step.number}
-              className="relative flex flex-col items-center px-3 text-center lg:px-5"
+              className="relative flex flex-col items-center px-2 text-center sm:px-3 lg:px-5"
             >
               {index < processSteps.length - 1 ? (
                 <span
@@ -34,13 +34,13 @@ export function ProcessSection() {
                 </span>
               ) : null}
 
-              <p className="font-[family-name:var(--font-montserrat)] text-[0.72rem] font-semibold uppercase leading-none tracking-[0.18em] text-ff-gold sm:text-[0.78rem]">
+              <p className="hidden font-[family-name:var(--font-montserrat)] text-[0.72rem] font-semibold uppercase leading-none tracking-[0.18em] text-ff-gold sm:text-[0.78rem] lg:block">
                 {step.number}
               </p>
-              <h3 className="mt-1.5 font-[family-name:var(--font-montserrat)] text-[0.82rem] font-semibold uppercase leading-none tracking-[0.2em] text-ff-gold sm:mt-2 sm:text-[0.9rem]">
+              <h3 className="font-[family-name:var(--font-montserrat)] text-[0.82rem] font-semibold uppercase leading-none tracking-[0.2em] text-ff-gold sm:text-[0.9rem] lg:mt-2">
                 {step.title}
               </h3>
-              <p className="mt-2.5 max-w-[13rem] text-[0.82rem] font-normal leading-relaxed text-white sm:mt-3 sm:text-[0.88rem] lg:max-w-[11rem]">
+              <p className="mt-2 max-w-[13rem] text-[0.78rem] font-normal leading-relaxed text-white sm:mt-3 sm:text-[0.88rem] lg:max-w-[13rem]">
                 {step.copy}
               </p>
             </li>

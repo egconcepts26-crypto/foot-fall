@@ -221,10 +221,10 @@ export default function PartnerPage() {
             <h1 className="mt-3 font-display text-[clamp(1.85rem,4.6vw,3.35rem)] font-semibold uppercase leading-[1.02] tracking-[0.03em]">
               <span className="block text-white">Let’s create</span>
               <span className="block text-white">the next</span>
-              <span className="mt-1 block bg-gradient-to-b from-[#fff3b0] via-[#f2cc4d] to-[#c9971f] bg-clip-text text-transparent">
+              <span className="mt-1 block text-[#f7d764] drop-shadow-[0_0_16px_rgba(247,215,100,0.35)]">
                 destination
               </span>
-              <span className="block bg-gradient-to-b from-[#fff3b0] via-[#f2cc4d] to-[#c9971f] bg-clip-text text-transparent">
+              <span className="block text-[#f7d764] drop-shadow-[0_0_16px_rgba(247,215,100,0.35)]">
                 together.
               </span>
             </h1>
@@ -235,30 +235,32 @@ export default function PartnerPage() {
             </p>
           </div>
 
-          <ul className="mt-auto grid gap-4 pt-8 sm:grid-cols-2 sm:gap-5 lg:grid-cols-5 lg:gap-0 lg:pt-10">
+          <ul className="mt-auto grid gap-3 pt-6 sm:grid-cols-2 sm:gap-4 lg:grid-cols-5 lg:gap-0 lg:pt-10">
             {pillars.map((pillar, index) => (
               <li
                 key={pillar.title}
-                className={`min-w-0 rounded-xl border border-[#e6b92e]/30 bg-[#041024]/60 px-4 py-5 text-center shadow-[0_8px_24px_rgba(0,0,0,0.3)] backdrop-blur-[2px] lg:rounded-none lg:border-0 lg:bg-transparent lg:px-2.5 lg:py-0 lg:shadow-none lg:backdrop-blur-none ${
+                className={`flex min-w-0 items-center gap-3.5 rounded-xl border border-[#e6b92e]/30 bg-[#041024]/70 px-3.5 py-3.5 text-left shadow-[0_8px_24px_rgba(0,0,0,0.3)] backdrop-blur-[2px] lg:block lg:rounded-none lg:border-0 lg:bg-transparent lg:px-2.5 lg:py-0 lg:text-center lg:shadow-none lg:backdrop-blur-none ${
                   index > 0 ? "lg:border-l lg:border-white/20" : ""
                 }`}
               >
-                <span className="mx-auto flex h-11 w-11 items-center justify-center text-[#f7d764] drop-shadow-[0_0_12px_rgba(230,185,46,0.4)] lg:h-12 lg:w-12">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#e6b92e]/35 bg-[#020a1c]/80 text-[#f7d764] drop-shadow-[0_0_12px_rgba(230,185,46,0.4)] lg:mx-auto lg:h-12 lg:w-12 lg:rounded-none lg:border-0 lg:bg-transparent">
                   <PillarIcon icon={pillar.icon} />
                 </span>
-                <h2 className="mt-3 text-[0.72rem] font-bold uppercase leading-snug tracking-[0.12em] !text-[#f7d764] sm:text-[0.74rem] lg:!text-white">
-                  {pillar.title === "Co-Creation & Development" ? (
-                    <>
-                      Co-Creation
-                      <span className="block">&amp; Development</span>
-                    </>
-                  ) : (
-                    pillar.title
-                  )}
-                </h2>
-                <p className="mx-auto mt-2 max-w-[15rem] text-[0.82rem] leading-relaxed text-white/95 lg:max-w-[13.5rem] lg:text-[0.78rem] lg:text-white/85">
-                  {pillar.copy}
-                </p>
+                <div className="min-w-0 flex-1 border-l border-[#e6b92e]/20 pl-3.5 lg:border-0 lg:pl-0">
+                  <h2 className="text-[0.72rem] font-bold uppercase leading-snug tracking-[0.12em] !text-[#f7d764] sm:text-[0.74rem] lg:mt-3 lg:!text-white">
+                    {pillar.title === "Co-Creation & Development" ? (
+                      <>
+                        Co-Creation
+                        <span className="lg:block"> &amp; Development</span>
+                      </>
+                    ) : (
+                      pillar.title
+                    )}
+                  </h2>
+                  <p className="mt-1 text-[0.78rem] leading-relaxed text-white/95 lg:mx-auto lg:mt-2 lg:max-w-[13.5rem] lg:text-[0.78rem] lg:text-white/85">
+                    {pillar.copy}
+                  </p>
+                </div>
               </li>
             ))}
           </ul>
