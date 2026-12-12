@@ -63,12 +63,6 @@ function GoldTrail({
 
 const signatures = [
   {
-    title: "The Big Claw®",
-    copy: "Giant claw machine",
-    image: "/images/attractions/claw.jpg",
-    icon: "claw",
-  },
-  {
     title: "Custom Plush Toys",
     copy: "Branded, bespoke collectibles",
     image: "/images/attractions/plush.jpg",
@@ -89,18 +83,6 @@ const signatures = [
 ] as const;
 
 const offerings = [
-  {
-    title: "Brand Activations",
-    copy: "High-impact, crowd-pulling experiences that bring brands to life.",
-    image: "/images/attractions/claw.jpg",
-    icon: "claw",
-  },
-  {
-    title: "Experiential Marketing",
-    copy: "Immersive, interactive and memorable brand experiences that drive engagement.",
-    image: "/images/attractions/experiential.jpg",
-    icon: "vr",
-  },
   {
     title: "Exhibitions",
     copy: "Creative stand design, experience zones and visitor engagement solutions.",
@@ -132,13 +114,6 @@ const pipeline = [
 function SigIcon({ icon }: { icon: (typeof signatures)[number]["icon"] }) {
   const className = "h-8 w-8";
   switch (icon) {
-    case "claw":
-      return (
-        <svg viewBox="0 0 32 32" className={className} fill="none" aria-hidden>
-          <path d="M10 8h12v4H10V8Z" stroke="currentColor" strokeWidth="1.6" />
-          <path d="M12 12v8l4 4 4-4v-8" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
-        </svg>
-      );
     case "teddy":
       return (
         <svg viewBox="0 0 32 32" className={className} fill="none" aria-hidden>
@@ -167,19 +142,6 @@ function SigIcon({ icon }: { icon: (typeof signatures)[number]["icon"] }) {
 function OfferIcon({ icon }: { icon: (typeof offerings)[number]["icon"] }) {
   const className = "h-7 w-7";
   switch (icon) {
-    case "claw":
-      return (
-        <svg viewBox="0 0 32 32" className={className} fill="none" aria-hidden>
-          <path d="M12 12v8l4 4 4-4v-8M10 8h12v4H10V8Z" stroke="currentColor" strokeWidth="1.6" />
-        </svg>
-      );
-    case "vr":
-      return (
-        <svg viewBox="0 0 32 32" className={className} fill="none" aria-hidden>
-          <rect x="5" y="11" width="22" height="11" rx="3" stroke="currentColor" strokeWidth="1.6" />
-          <path d="M13 16h6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-        </svg>
-      );
     case "booth":
       return (
         <svg viewBox="0 0 32 32" className={className} fill="none" aria-hidden>

@@ -248,13 +248,6 @@ const missionCards = [
     alt: "Digital walker LED backpack in a night crowd",
     Icon: IconWalker,
   },
-  {
-    title: "Interactive Experiences",
-    subtitle: "Immersive & Engaging",
-    image: "/images/about/mission-vr.jpg",
-    alt: "Child in a VR interactive experience",
-    Icon: IconHeadset,
-  },
 ] as const;
 
 function WhoPanel() {
@@ -422,7 +415,7 @@ function MissionPanel() {
 
           {/* Tablet & desktop: 3 slanted panels with gold dividers + icon bar underneath */}
           <div className="hidden sm:block">
-            <div className="grid grid-cols-3 gap-0 overflow-hidden px-4">
+            <div className="grid grid-cols-2 gap-0 overflow-hidden px-4">
               {missionCards.map((card, index) => (
                 <div
                   key={card.title}
@@ -443,7 +436,7 @@ function MissionPanel() {
               ))}
             </div>
 
-            <div className="mt-5 grid grid-cols-3 gap-3 border-t border-ff-gold/25 pt-4">
+            <div className="mt-5 grid grid-cols-2 gap-3 border-t border-ff-gold/25 pt-4">
               {missionCards.map((card) => (
                 <div
                   key={`${card.title}-meta`}
@@ -495,9 +488,12 @@ function FormulaPanel() {
           <GoldAccent>Attraction</GoldAccent>
         </h2>
 
-        <ol className="mt-10 grid w-full max-w-5xl grid-cols-1 gap-8 sm:grid-cols-2 lg:mt-12 lg:grid-cols-4 lg:gap-4">
+        <ol className="mt-7 grid w-full max-w-5xl grid-cols-1 gap-3.5 sm:mt-10 sm:grid-cols-2 sm:gap-8 lg:mt-12 lg:grid-cols-4 lg:gap-4">
           {formulaSteps.map((step, index) => (
-            <li key={step.title} className="relative flex flex-col items-center px-2">
+            <li
+              key={step.title}
+              className="relative flex flex-row items-center gap-3.5 rounded-xl border border-ff-gold/30 bg-[#04122b]/75 p-3.5 text-left shadow-[0_8px_24px_rgba(0,0,0,0.35)] sm:flex-col sm:items-center sm:gap-0 sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0 sm:px-2 sm:text-center sm:shadow-none"
+            >
               {index < formulaSteps.length - 1 ? (
                 <span
                   className="absolute -right-2 top-8 hidden text-lg tracking-[0.2em] text-ff-gold/80 lg:block"
@@ -506,18 +502,22 @@ function FormulaPanel() {
                   ››
                 </span>
               ) : null}
-              <span className="flex h-[4.6rem] w-[4.6rem] items-center justify-center rounded-full border border-ff-gold bg-[#020a1c]/70 text-ff-gold shadow-[0_0_24px_rgba(230,185,46,0.35)]">
-                <step.Icon className="h-8 w-8" />
-              </span>
-              <span className="mt-4 inline-flex rounded-full border border-ff-gold bg-[#020a1c]/85 px-5 py-1.5 text-[0.68rem] font-bold uppercase tracking-[0.18em] text-ff-gold">
-                {step.title}
-              </span>
-              <h3 className="mt-3 text-[0.95rem] font-semibold text-white">
-                {step.sub}
-              </h3>
-              <p className="mt-1.5 max-w-[14rem] text-[0.82rem] leading-relaxed text-white/80">
-                {step.copy}
-              </p>
+              <div className="flex w-[6.75rem] shrink-0 flex-col items-center sm:w-auto">
+                <span className="flex h-12 w-12 items-center justify-center rounded-full border border-ff-gold/85 bg-[#020a1c]/85 text-ff-gold shadow-[0_0_20px_rgba(230,185,46,0.3)] sm:h-[4.6rem] sm:w-[4.6rem] sm:border-ff-gold sm:bg-[#020a1c]/70 sm:shadow-[0_0_24px_rgba(230,185,46,0.35)]">
+                  <step.Icon className="h-5 w-5 sm:h-8 sm:w-8" />
+                </span>
+                <span className="mt-2 inline-flex w-full justify-center rounded-full border border-ff-gold/75 bg-[#020a1c]/90 px-2 py-1 text-[0.56rem] font-bold uppercase tracking-[0.16em] text-ff-gold sm:mt-4 sm:w-auto sm:border-ff-gold sm:bg-[#020a1c]/85 sm:px-5 sm:py-1.5 sm:text-[0.68rem] sm:tracking-[0.18em]">
+                  {step.title}
+                </span>
+              </div>
+              <div className="min-w-0 flex-1 border-l border-ff-gold/20 pl-3.5 sm:flex-none sm:border-0 sm:pl-0">
+                <h3 className="text-[0.82rem] font-semibold leading-snug tracking-[0.06em] text-white sm:mt-3 sm:text-[0.95rem] sm:tracking-normal">
+                  {step.sub}
+                </h3>
+                <p className="mt-1 text-[0.76rem] leading-relaxed text-white/85 sm:mt-1.5 sm:max-w-[14rem] sm:text-[0.82rem] sm:text-white/80">
+                  {step.copy}
+                </p>
+              </div>
             </li>
           ))}
         </ol>

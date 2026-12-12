@@ -31,12 +31,12 @@ export const socialLinks = [
   {
     id: "instagram",
     label: "Instagram",
-    href: "https://www.instagram.com/footfall.global?jplx=cmR5czNxaThxazc4",
+    href: "https://www.instagram.com/footfall.global?lqvp=MWtxeWVxajN3ZTR2Mw==",
   },
   {
     id: "youtube",
     label: "YouTube",
-    href: "https://www.youtube.com/results?search_query=FOOTFALL+GLOBAL",
+    href: "https://youtube.com/@footfallglobal?si=Iv9fkIuQXja4OHyq",
   },
   {
     id: "tiktok",
@@ -103,11 +103,6 @@ export const processSteps = [
     number: "04",
     title: "Capture",
     copy: "Turn participation into measurable engagement.",
-  },
-  {
-    number: "05",
-    title: "Connect",
-    copy: "Build a relationship beyond the event.",
   },
 ] as const;
 
