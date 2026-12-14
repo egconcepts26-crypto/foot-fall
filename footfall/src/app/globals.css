@@ -215,7 +215,7 @@ p {
 }
 
 .launch-intro-stack[data-orient="portrait"] {
-  padding-top: 9vh;
+  padding-top: 6vh;
   padding-bottom: max(2vh, env(safe-area-inset-bottom));
 }
 
@@ -231,8 +231,8 @@ p {
 }
 
 .launch-intro-stack[data-orient="portrait"] .launch-intro-logo {
-  width: min(63vw, 16.5rem);
-  margin-bottom: 9vh;
+  width: min(69.3vw, 18.15rem);
+  margin-bottom: 6vh;
 }
 
 .launch-intro-fp {
@@ -256,7 +256,7 @@ p {
 }
 
 .launch-intro-stack[data-orient="portrait"] .launch-intro-fp-img {
-  height: 18vh;
+  height: 16.2vh;
 }
 
 .launch-intro-fp:hover .launch-intro-fp-img,
@@ -290,7 +290,7 @@ p {
 }
 
 .launch-intro-stack[data-orient="portrait"] .launch-intro-tagline {
-  margin-bottom: 10vh;
+  margin-bottom: 16.5vh;
 }
 
 .launch-intro-live {
