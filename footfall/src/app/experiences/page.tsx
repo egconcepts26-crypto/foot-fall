@@ -235,7 +235,7 @@ function SkewFrame({
 
 export default function ExperiencesPage() {
   return (
-    <div className="overflow-x-hidden bg-[#020a1c] pt-[5.5rem] sm:pt-[5.75rem] lg:pt-[6rem]">
+    <div className="overflow-x-hidden bg-[#020a1c] pt-[4.75rem] sm:pt-[5.75rem] lg:pt-[6rem]">
       <section className="relative">
         <div className="absolute inset-0 hidden overflow-hidden lg:block">
           <Image
@@ -253,10 +253,10 @@ export default function ExperiencesPage() {
         </div>
         <GoldTrail id="attr-top" className="top-0" />
 
-        <div className="relative z-[1] mx-auto max-w-[1440px] px-4 py-10 sm:px-8 sm:py-12 lg:px-14 lg:py-14">
+        <div className="relative z-[1] mx-auto max-w-[1440px] px-4 pb-8 pt-3 sm:px-8 sm:pt-8 sm:pb-12 lg:px-14 lg:py-14">
           <header className="px-2 text-center">
             <h1 className="font-display text-[clamp(1.15rem,2.7vw,2.25rem)] font-semibold uppercase tracking-[0.05em]">
-              <span className="bg-gradient-to-b from-[#fff3b0] via-[#f2cc4d] to-[#c9971f] bg-clip-text text-transparent">
+              <span className="text-[#f7d764] drop-shadow-[0_0_16px_rgba(247,215,100,0.3)]">
                 Signature Attractions &amp; Entertainment
               </span>
             </h1>
@@ -347,10 +347,10 @@ export default function ExperiencesPage() {
             <h2 className="mt-3 font-display text-[clamp(1.45rem,3.4vw,2.55rem)] font-semibold uppercase leading-[1.08] tracking-[0.04em]">
               <span className="block text-white">We design, create</span>
               <span className="block text-white">and deliver</span>
-              <span className="block bg-gradient-to-b from-[#fff3b0] via-[#f2cc4d] to-[#c9971f] bg-clip-text text-transparent">
+              <span className="block text-[#f7d764] drop-shadow-[0_0_16px_rgba(247,215,100,0.3)]">
                 experiences that attract,
               </span>
-              <span className="block bg-gradient-to-b from-[#fff3b0] via-[#f2cc4d] to-[#c9971f] bg-clip-text text-transparent">
+              <span className="block text-[#f7d764] drop-shadow-[0_0_16px_rgba(247,215,100,0.3)]">
                 engage and create value.
               </span>
             </h2>

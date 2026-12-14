@@ -189,6 +189,157 @@ p {
   overflow: hidden;
 }
 
+/* Launch intro — client spec 13 Dec 2026: one centred column, no overlap */
+.launch-intro {
+  --launch-fp-glow: drop-shadow(0 0 16px rgba(255, 140, 0, 0.9))
+    drop-shadow(0 0 32px rgba(255, 170, 0, 0.55))
+    drop-shadow(0 0 48px rgba(230, 120, 0, 0.28));
+  --launch-fp-glow-hot: drop-shadow(0 0 22px rgba(255, 160, 0, 1))
+    drop-shadow(0 0 44px rgba(255, 180, 0, 0.75))
+    drop-shadow(0 0 68px rgba(255, 140, 0, 0.4));
+}
+
+.launch-intro-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  text-align: center;
+}
+
+.launch-intro-stack[data-orient="landscape"] {
+  padding-top: 6vh;
+  padding-bottom: max(1.5vh, env(safe-area-inset-bottom));
+}
+
+.launch-intro-stack[data-orient="portrait"] {
+  padding-top: 9vh;
+  padding-bottom: max(2vh, env(safe-area-inset-bottom));
+}
+
+.launch-intro-logo {
+  display: block;
+  height: auto;
+  flex-shrink: 0;
+}
+
+.launch-intro-stack[data-orient="landscape"] .launch-intro-logo {
+  width: min(27vw, 28rem);
+  margin-bottom: 4.5vh;
+}
+
+.launch-intro-stack[data-orient="portrait"] .launch-intro-logo {
+  width: min(63vw, 16.5rem);
+  margin-bottom: 9vh;
+}
+
+.launch-intro-fp {
+  flex-shrink: 0;
+  margin-bottom: 4vh;
+}
+
+.launch-intro-stack[data-orient="portrait"] .launch-intro-fp {
+  margin-bottom: 4vh;
+}
+
+.launch-intro-fp-img {
+  display: block;
+  width: auto;
+  object-fit: contain;
+  filter: var(--launch-fp-glow);
+}
+
+.launch-intro-stack[data-orient="landscape"] .launch-intro-fp-img {
+  height: 20vh;
+}
+
+.launch-intro-stack[data-orient="portrait"] .launch-intro-fp-img {
+  height: 18vh;
+}
+
+.launch-intro-fp:hover .launch-intro-fp-img,
+.launch-intro-fp:focus-visible .launch-intro-fp-img {
+  animation: launchFpPulse 1.6s ease-in-out infinite;
+}
+
+.launch-intro-enter {
+  flex-shrink: 0;
+}
+
+.launch-intro-stack[data-orient="landscape"] .launch-intro-enter {
+  margin-bottom: 3.5vh;
+}
+
+.launch-intro-stack[data-orient="portrait"] .launch-intro-enter {
+  margin-bottom: 3vh;
+}
+
+.launch-intro-headline {
+  flex-shrink: 0;
+  margin-bottom: 2vh;
+}
+
+.launch-intro-tagline {
+  flex-shrink: 0;
+}
+
+.launch-intro-stack[data-orient="landscape"] .launch-intro-tagline {
+  margin-bottom: 9vh;
+}
+
+.launch-intro-stack[data-orient="portrait"] .launch-intro-tagline {
+  margin-bottom: 10vh;
+}
+
+.launch-intro-live {
+  flex-shrink: 0;
+}
+
+@keyframes launchFpPulse {
+  0%,
+  100% {
+    filter: var(--launch-fp-glow);
+    transform: scale(1);
+  }
+  50% {
+    filter: var(--launch-fp-glow-hot);
+    transform: scale(1.03);
+  }
+}
+
+@media (orientation: landscape) and (max-height: 720px) {
+  .launch-intro-stack[data-orient="landscape"] {
+    padding-top: 4vh;
+  }
+  .launch-intro-stack[data-orient="landscape"] .launch-intro-logo {
+    width: min(22vw, 22rem);
+    margin-bottom: 3vh;
+  }
+  .launch-intro-stack[data-orient="landscape"] .launch-intro-fp-img {
+    height: 16vh;
+  }
+  .launch-intro-stack[data-orient="landscape"] .launch-intro-tagline {
+    margin-bottom: 5vh;
+  }
+}
+
+@media (orientation: portrait) and (max-height: 680px) {
+  .launch-intro-stack[data-orient="portrait"] {
+    padding-top: 6vh;
+  }
+  .launch-intro-stack[data-orient="portrait"] .launch-intro-logo {
+    margin-bottom: 5vh;
+  }
+  .launch-intro-stack[data-orient="portrait"] .launch-intro-fp-img {
+    height: 15vh;
+  }
+  .launch-intro-stack[data-orient="portrait"] .launch-intro-tagline {
+    margin-bottom: 6vh;
+  }
+}
+
 /* Launch screen crest — brighter clear gold + strong back shadow */
 .launch-logo-crest {
   position: relative;
