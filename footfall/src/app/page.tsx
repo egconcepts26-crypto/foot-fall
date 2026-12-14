@@ -13,7 +13,7 @@ export default function HomePage() {
       <ProofSection />
       <HomeFeatureVideo
         id="home-adihex-video"
-        src="/videos/home-adihex-claw.mp4"
+        src="https://res.cloudinary.com/dx5uoszbk/video/upload/v1797248499/home-adihex-claw_wwqdrg.mp4"
         poster="/videos/home-adihex-claw-poster.jpg"
         label="Play proof of concept at ADIHEX"
         caption

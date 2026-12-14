@@ -18,7 +18,7 @@ let featureSoundUnlocked = false;
 
 export function HomeFeatureVideo({
   id = "home-feature-video",
-  src = "/videos/home-feature-claw.mp4",
+  src = "https://res.cloudinary.com/dx5uoszbk/video/upload/v1797248515/home-feature-claw_qw9bp0.mp4",
   poster = "/videos/home-feature-claw-poster.jpg",
   label = "Play The Big Claw video",
   caption = true,
