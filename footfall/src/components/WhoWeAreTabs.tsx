@@ -60,7 +60,7 @@ function GoldTrail({
 
 function GoldAccent({ children }: { children: ReactNode }) {
   return (
-    <span className="bg-gradient-to-b from-[#fff3b0] via-[#f2cc4d] to-[#e6b92e] bg-clip-text font-semibold italic text-transparent">
+    <span className="font-semibold italic text-[#f7d764] drop-shadow-[0_0_14px_rgba(247,215,100,0.28)]">
       {children}
     </span>
   );
@@ -334,7 +334,7 @@ function VisionPanel() {
               <GoldAccent>spaces.</GoldAccent>
             </span>
           </h2>
-          <div className="relative mt-6 max-w-md space-y-4 border-l border-ff-gold/45 pl-4 text-[0.86rem] leading-[1.7] text-white/90 sm:pl-5 sm:text-[0.92rem]">
+          <div className="relative mt-6 max-w-md space-y-4 text-[0.86rem] leading-[1.7] text-white/90 sm:border-l sm:border-ff-gold/45 sm:pl-5 sm:text-[0.92rem]">
             <p>
               To become a globally recognised leader in experiential innovation,
               transforming spaces into vibrant destinations where people, brands
@@ -365,7 +365,7 @@ function MissionPanel() {
               <GoldAccent>Generating impact.</GoldAccent>
             </span>
           </h2>
-          <div className="mt-5 space-y-4 border-l border-ff-gold/50 pl-4 text-[0.86rem] leading-[1.7] text-white/90 sm:pl-5 sm:text-[0.92rem]">
+          <div className="mt-5 space-y-4 text-[0.86rem] leading-[1.7] text-white/90 sm:border-l sm:border-ff-gold/50 sm:pl-5 sm:text-[0.92rem]">
             <p>
               Our mission is to design and deliver innovative experiences that
               attract audiences, strengthen brand connections and unlock the
@@ -396,11 +396,11 @@ function MissionPanel() {
                     sizes="100vw"
                   />
                 </div>
-                <figcaption className="flex items-center gap-3 border-t border-ff-gold/25 px-3.5 py-3">
+                <figcaption className="flex flex-col items-center gap-2 border-t border-ff-gold/25 px-3.5 py-3 text-center">
                   <span className="flex h-8 w-8 shrink-0 items-center justify-center text-ff-gold">
                     <card.Icon className="h-7 w-7" />
                   </span>
-                  <div>
+                  <div className="w-full">
                     <p className="text-[0.7rem] font-semibold uppercase tracking-[0.12em] text-white">
                       {card.title}
                     </p>
