@@ -171,7 +171,7 @@ export function Header() {
         <Logo className="justify-self-start" />
 
         <nav
-          className="hidden min-w-0 w-full items-center justify-center gap-x-4 xl:flex 2xl:gap-x-6 min-[1600px]:gap-x-8"
+          className="hidden min-w-0 w-full items-center justify-center gap-x-2.5 xl:flex 2xl:gap-x-4 min-[1600px]:gap-x-6"
           aria-label="Primary"
         >
           {navLinks.map((link) => {
@@ -184,7 +184,7 @@ export function Header() {
                 key={link.href}
                 href={link.href}
                 data-active={active}
-                className={`nav-link shrink-0 whitespace-nowrap text-[0.6rem] font-semibold uppercase tracking-[0.1em] transition-colors 2xl:text-[0.65rem] 2xl:tracking-[0.12em] min-[1600px]:text-[0.7rem] ${
+                className={`nav-link shrink-0 whitespace-nowrap text-[0.55rem] font-semibold uppercase tracking-[0.08em] transition-colors 2xl:text-[0.62rem] 2xl:tracking-[0.1em] min-[1600px]:text-[0.68rem] min-[1600px]:tracking-[0.12em] ${
                   active
                     ? "text-[#f2cc4d]"
                     : "text-white/90 hover:text-white"

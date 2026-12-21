@@ -3,6 +3,7 @@ export const navLinks = [
   { href: "/about", label: "Who We Are" },
   { href: "/experiences", label: "Our Attractions" },
   { href: "/videos", label: "Video Archive" },
+  { href: "/news", label: "News & Events" },
   { href: "/partner", label: "Partner With Us" },
   { href: "/contact", label: "Contact Us" },
 ] as const;
