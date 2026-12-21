@@ -4,11 +4,41 @@ import Image from "next/image";
 export const metadata: Metadata = {
   title: "News & Events | FOOTFALL GLOBAL",
   description:
-    "Press coverage and event news from FOOTFALL GLOBAL — including Khaleej Times on The Big Claw launch across the UAE.",
+    "Press coverage and event news from FOOTFALL GLOBAL — including UAE News 24/7 and Khaleej Times on The Big Claw launch across the UAE.",
 };
 
-const KHALEJ_TIMES_URL =
-  "https://www.khaleejtimes.com/kt-network/footfall-global-launches-four-metre-claw-machine-for-malls-and-events-across-the-uae";
+const stories = [
+  {
+    source: "UAE News 24/7",
+    date: "19 December 2026",
+    href: "https://uaenews247.com/2026/12/19/footfall-global-launches-four-metre-claw-machine-for-malls-and-events-across-the-uae/",
+    image: "/images/news/uae-news-247-big-claw.jpg",
+    imageWidth: 640,
+    imageHeight: 480,
+    imageAlt:
+      "FOOTFALL GLOBAL The Big Claw at ADIHEX 2026 — families, prizes and visitors, as featured in UAE News 24/7",
+    title:
+      "Footfall Global launches four-metre claw machine for malls and events across the UAE",
+    excerpt:
+      "Following its debut at ADIHEX 2026 in Abu Dhabi, The Big Claw is now available to businesses as an interactive attraction designed to increase visitor engagement and brand visibility.",
+    cta: "Read the full story on UAE News 24/7",
+  },
+  {
+    source: "Khaleej Times",
+    date: "14 December 2026",
+    href: "https://www.khaleejtimes.com/kt-network/footfall-global-launches-four-metre-claw-machine-for-malls-and-events-across-the-uae",
+    image: "/images/news/khaleej-times-big-claw.jpg",
+    imageWidth: 840,
+    imageHeight: 474,
+    imageAlt:
+      "FOOTFALL GLOBAL The Big Claw at ADIHEX 2026 — crowds, prizes and visitors, as featured in Khaleej Times",
+    title:
+      "Footfall Global launches four-metre claw machine for malls and events across the UAE",
+    excerpt:
+      "The Big Claw made its debut at ADIHEX 2026 in Abu Dhabi, offering businesses an interactive entertainment concept designed to increase visitor engagement and brand visibility.",
+    cta: "Read the full story on Khaleej Times",
+  },
+] as const;
 
 function GoldTrail({
   id,
@@ -118,49 +148,51 @@ export default function NewsPage() {
         <GoldTrail id="news-hero-bot" flip className="bottom-0" />
       </div>
 
-      <div className="mx-auto max-w-[1440px] px-4 py-12 sm:px-8 sm:py-16 lg:px-12">
-        <article className="mx-auto max-w-4xl overflow-hidden border border-ff-gold/30 bg-ff-green/30">
-          <a
-            href={KHALEJ_TIMES_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="block"
+      <div className="mx-auto max-w-[1440px] space-y-8 px-4 py-12 sm:px-8 sm:py-16 lg:px-12">
+        {stories.map((story, index) => (
+          <article
+            key={story.href}
+            className="mx-auto max-w-4xl overflow-hidden border border-ff-gold/30 bg-ff-green/30"
           >
-            <Image
-              src="/images/news/khaleej-times-big-claw.jpg"
-              alt="FOOTFALL GLOBAL The Big Claw at ADIHEX 2026 — crowds, prizes and visitors, as featured in Khaleej Times"
-              width={840}
-              height={474}
-              className="h-auto w-full"
-              sizes="(max-width: 896px) 100vw, 896px"
-              priority
-            />
-          </a>
-
-          <div className="border-t border-ff-gold/20 px-5 py-6 sm:px-8 sm:py-8">
-            <p className="text-[0.62rem] font-semibold uppercase tracking-[0.22em] text-[#f2cc4d]">
-              Khaleej Times · 14 December 2026
-            </p>
-            <h2 className="mt-3 font-display text-xl font-semibold uppercase leading-snug tracking-[0.06em] text-white sm:text-2xl lg:text-[1.65rem]">
-              Footfall Global launches four-metre claw machine for malls and
-              events across the UAE
-            </h2>
-            <p className="mt-4 max-w-3xl text-sm leading-relaxed text-white/80 sm:text-[0.95rem]">
-              The Big Claw made its debut at ADIHEX 2026 in Abu Dhabi, offering
-              businesses an interactive entertainment concept designed to
-              increase visitor engagement and brand visibility.
-            </p>
             <a
-              href={KHALEJ_TIMES_URL}
+              href={story.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-6 inline-flex max-w-full items-center gap-2 text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-[#f2cc4d] transition hover:text-[#fff3b0] sm:text-[0.78rem]"
+              className="block"
             >
-              Read the full story on Khaleej Times
-              <span aria-hidden>→</span>
+              <Image
+                src={story.image}
+                alt={story.imageAlt}
+                width={story.imageWidth}
+                height={story.imageHeight}
+                className="h-auto w-full"
+                sizes="(max-width: 896px) 100vw, 896px"
+                priority={index === 0}
+              />
             </a>
-          </div>
-        </article>
+
+            <div className="border-t border-ff-gold/20 px-5 py-6 sm:px-8 sm:py-8">
+              <p className="text-[0.62rem] font-semibold uppercase tracking-[0.22em] text-[#f2cc4d]">
+                {story.source} · {story.date}
+              </p>
+              <h2 className="mt-3 font-display text-xl font-semibold uppercase leading-snug tracking-[0.06em] text-white sm:text-2xl lg:text-[1.65rem]">
+                {story.title}
+              </h2>
+              <p className="mt-4 max-w-3xl text-sm leading-relaxed text-white/80 sm:text-[0.95rem]">
+                {story.excerpt}
+              </p>
+              <a
+                href={story.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-6 inline-flex max-w-full items-center gap-2 text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-[#f2cc4d] transition hover:text-[#fff3b0] sm:text-[0.78rem]"
+              >
+                {story.cta}
+                <span aria-hidden>→</span>
+              </a>
+            </div>
+          </article>
+        ))}
       </div>
     </section>
   );
